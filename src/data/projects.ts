@@ -54,7 +54,7 @@ export const projects: Project[] = [
             "Déploiement de l’application",
         ],
         github: null,
-        demo: import.meta.env.VITE_EDUMANAGER_URL || 'https://app.youl.devsphere.ci/edumanager',
+        demo: import.meta.env.VITE_EDUMANAGER_URL || 'https://youl.devsphere.ci/edumanager',
         category: 'Web',
         completion: 100,
     },
