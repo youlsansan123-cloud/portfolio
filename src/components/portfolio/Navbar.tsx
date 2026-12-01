@@ -3,20 +3,21 @@ import { Link, NavLink } from 'react-router-dom';
 import { Menu, Moon, Send, Sun, X } from 'lucide-react';
 import { profile } from '@/config/profile';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { cn } from '@/lib/utils';
-
-const navItems = [
-    { label: 'Accueil', href: '/' },
-    { label: 'À propos', href: '/#apropos' },
-    { label: 'Compétences', href: '/skills' },
-    { label: 'Projets', href: '/projects' },
-    { label: 'Contact', href: '/contact' },
-];
 
 const Navbar: React.FC = () => {
     const [open, setOpen] = useState(false);
     const { theme, toggleTheme } = useTheme();
+    const { language, toggleLanguage, copy } = useLanguage();
     const isDark = theme === 'dark';
+    const navItems = [
+        { label: copy.nav.home, href: '/' },
+        { label: copy.nav.about, href: '/#apropos' },
+        { label: copy.nav.skills, href: '/skills' },
+        { label: copy.nav.projects, href: '/projects' },
+        { label: copy.nav.contact, href: '/contact' },
+    ];
 
     return (
         <header className="fixed inset-x-0 top-0 z-50 px-4 py-4 sm:px-8">
@@ -54,23 +55,33 @@ const Navbar: React.FC = () => {
                 <div className="flex items-center gap-2">
                     <button
                         type="button"
+                        onClick={toggleLanguage}
+                        className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-3 text-xs font-bold tracking-wider text-white transition hover:border-sky-300/40 hover:bg-white/[0.08]"
+                        aria-label={copy.nav.switchLanguage}
+                        title={copy.nav.switchLanguage}
+                    >
+                        {language === 'fr' ? 'EN' : 'FR'}
+                    </button>
+
+                    <button
+                        type="button"
                         onClick={toggleTheme}
                         className="portfolio-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white transition hover:border-sky-300/40 hover:bg-white/[0.08]"
-                        aria-label={isDark ? 'Activer le mode clair' : 'Activer le mode sombre'}
-                        title={isDark ? 'Mode clair' : 'Mode sombre'}
+                        aria-label={isDark ? copy.nav.lightMode : copy.nav.darkMode}
+                        title={isDark ? copy.nav.lightMode : copy.nav.darkMode}
                     >
                         {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
                     </button>
 
                     <Link to="/contact" className="portfolio-contact-link hidden items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white hover:border-sky-300/40 md:inline-flex">
-                        Me contacter
+                        {copy.nav.contactMe}
                         <Send className="h-4 w-4" aria-hidden="true" />
                     </Link>
 
                     <button
                         type="button"
                         className="portfolio-menu-button inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white md:hidden"
-                        aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+                        aria-label={open ? copy.nav.closeMenu : copy.nav.openMenu}
                         aria-expanded={open}
                         onClick={() => setOpen((value) => !value)}
                     >

@@ -4,15 +4,19 @@ import { motion } from 'framer-motion';
 import { type Project } from '@/data/projects';
 import PortfolioButton from './PortfolioButton';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/context/LanguageContext';
 
 const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
+    const { copy } = useLanguage();
+    const details = copy.projectDetails[project.id];
+
     return (
         <article className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:bg-white/[0.055] hover:shadow-[0_22px_70px_rgba(56,189,248,0.10)] motion-reduce:transform-none">
             <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-slate-900">
                 {project.image ? (
                     <img
                         src={project.image}
-                        alt={`Apercu du projet ${project.title}`}
+                        alt={`${copy.projectCard.imageAlt} ${project.title}`}
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                         loading="lazy"
                     />
@@ -20,8 +24,8 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                     <div className="flex h-full w-full items-center justify-center border border-white/10 bg-[radial-gradient(circle_at_25%_20%,rgba(56,189,248,0.18),transparent_32%),linear-gradient(135deg,rgba(15,23,42,0.98),rgba(30,41,59,0.82))] p-6 transition duration-700 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                         <div className="w-full max-w-sm rounded-2xl border border-dashed border-sky-300/30 bg-white/[0.04] p-5 text-center">
                             <ImageIcon className="mx-auto h-8 w-8 text-sky-200" aria-hidden="true" />
-                            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-sky-100">Capture EduManager</p>
-                            <p className="mt-2 text-xs leading-5 text-slate-400">Ajouter l'image reelle ici : {project.imagePlaceholder}</p>
+                            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-sky-100">{copy.projectCard.screenshot}</p>
+                            <p className="mt-2 text-xs leading-5 text-slate-400">{copy.projectCard.addImage}: {project.imagePlaceholder}</p>
                         </div>
                     </div>
                 ) : (
@@ -55,18 +59,18 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                     <span className="shrink-0 text-sky-300">{project.number}</span>
                 </div>
                 <h3 className="text-xl font-semibold text-white">{project.title}</h3>
-                {project.subtitle && (
+                {details.subtitle && (
                     <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-sky-300">
-                        {project.subtitle}
+                        {details.subtitle}
                     </p>
                 )}
-                <p className="mt-3 text-sm leading-7 text-slate-300">{project.description}</p>
+                <p className="mt-3 text-sm leading-7 text-slate-300">{details.description}</p>
 
-                {project.achievements && project.achievements.length > 0 && (
+                {details.achievements.length > 0 && (
                     <div className="mt-5 space-y-2">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Ce que j’ai réalisé :</p>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">{copy.projectCard.achievements}</p>
                         <ul className="space-y-1.5">
-                            {project.achievements.map((achievement, idx) => (
+                            {details.achievements.map((achievement, idx) => (
                                 <li key={idx} className="flex items-start gap-2 text-xs leading-5 text-slate-400">
                                     <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-sky-500/50" />
                                     {achievement}
@@ -92,13 +96,13 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                     )}
                     {project.demo ? (
                         <PortfolioButton href={project.demo} variant="primary">
-                            Voir le projet
+                            {copy.projectCard.viewProject}
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         </PortfolioButton>
                     ) : (
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/5 bg-white/[0.02] text-[10px] font-black uppercase tracking-widest text-slate-500 cursor-default">
                             <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
-                            En cours de développement
+                            {copy.projectCard.inProgress}
                         </span>
                     )}
                 </div>

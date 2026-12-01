@@ -10,13 +10,20 @@ import {
 } from 'lucide-react';
 
 export interface SkillCategory {
-    title: string;
+    title: 'Backend' | 'Frontend' | 'Database & Data' | 'Big Data' | 'Cloud & DevOps' | 'Conception';
     description: string;
     icon: LucideIcon;
     technologies: string[];
 }
 
-export const expertiseDomains = [
+export interface ExpertiseDomain {
+    number: string;
+    title: 'Prompt Engineering' | 'Software Engineering' | 'Big Data' | 'Cloud Computing' | 'Systems & Databases';
+    icon: LucideIcon;
+    description: string;
+}
+
+export const expertiseDomains: ExpertiseDomain[] = [
     {
         number: '01',
         title: 'Prompt Engineering',

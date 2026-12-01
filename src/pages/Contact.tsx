@@ -3,22 +3,24 @@ import { Briefcase, Code2, Mail, MessageCircle, MapPin } from 'lucide-react';
 import PortfolioButton from '@/components/portfolio/PortfolioButton';
 import SectionTitle from '@/components/portfolio/SectionTitle';
 import { profile } from '@/config/profile';
-
-const contacts = [
-    { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
-    { label: 'LinkedIn', value: 'Profil LinkedIn', href: profile.linkedin, icon: Briefcase },
-    { label: 'GitHub', value: 'Repositories GitHub', href: profile.github, icon: Code2 },
-    { label: 'WhatsApp', value: 'Echanger sur WhatsApp', href: profile.whatsapp, icon: MessageCircle },
-];
+import { useLanguage } from '@/context/LanguageContext';
 
 const Contact: React.FC = () => {
+    const { copy } = useLanguage();
+    const contacts = [
+        { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
+        { label: 'LinkedIn', value: copy.contact.linkedin, href: profile.linkedin, icon: Briefcase },
+        { label: 'GitHub', value: copy.contact.github, href: profile.github, icon: Code2 },
+        { label: 'WhatsApp', value: copy.contact.whatsapp, href: profile.whatsapp, icon: MessageCircle },
+    ];
+
     return (
         <main className="bg-[#050814] px-5 pb-24 pt-36 text-white sm:px-8 lg:px-10">
             <div className="mx-auto max-w-7xl">
                 <SectionTitle
-                    eyebrow="Contact"
-                    title="Travaillons ensemble"
-                    description="Vous avez un projet, une opportunite ou souhaitez simplement echanger ? N'hesitez pas a me contacter."
+                    eyebrow={copy.contact.eyebrow}
+                    title={copy.contact.title}
+                    description={copy.contact.description}
                 />
                 <div className="mt-12 grid gap-5 lg:grid-cols-4">
                     {contacts.map((contact) => {
@@ -42,10 +44,10 @@ const Contact: React.FC = () => {
                     <MapPin className="mb-4 h-5 w-5 text-violet-300" aria-hidden="true" />
                     <p className="text-sm font-semibold text-white">{profile.location}</p>
                     <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-400">
-                        Disponible pour echanger autour de projets logiciels, data, cloud ou d'opportunites academiques et techniques.
+                        {copy.contact.locationDescription}
                     </p>
                     <div className="mt-6">
-                        <PortfolioButton href={`mailto:${profile.email}`}>Envoyer un email</PortfolioButton>
+                        <PortfolioButton href={`mailto:${profile.email}`}>{copy.contact.sendEmail}</PortfolioButton>
                     </div>
                 </div>
             </div>

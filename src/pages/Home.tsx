@@ -9,6 +9,7 @@ import PortfolioButton from '@/components/portfolio/PortfolioButton';
 import ProjectCard from '@/components/portfolio/ProjectCard';
 import SectionTitle from '@/components/portfolio/SectionTitle';
 import SkillCard from '@/components/portfolio/SkillCard';
+import { useLanguage } from '@/context/LanguageContext';
 
 const fadeUp: Variants = {
     hidden: { opacity: 0, y: 24 },
@@ -40,6 +41,7 @@ const sectionReveal: Variants = {
 
 const Home: React.FC = () => {
     const shouldReduceMotion = useReducedMotion();
+    const { copy } = useLanguage();
 
     return (
         <main className="portfolio-surface overflow-hidden bg-[#050814] text-white">
@@ -63,32 +65,32 @@ const Home: React.FC = () => {
                     <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
                         <motion.p custom={0.2} variants={fadeUp} className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-200">
                             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                            Bonjour, je suis
+                            {copy.home.greeting}
                         </motion.p>
                         <motion.h1 custom={0.58} variants={fadeUp} className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
                             {profile.name}
                         </motion.h1>
                         <motion.p custom={0.94} variants={fadeUp} className="mt-6 max-w-3xl text-xl font-medium leading-8 text-slate-200 sm:text-2xl">
-                            {profile.title}
+                            {copy.profile.title}
                         </motion.p>
                         <motion.p custom={1.28} variants={fadeUp} className="mt-5 inline-flex w-fit rounded-full border border-sky-300/20 bg-sky-300/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-sky-200 sm:text-base">
-                            {profile.subtitle}
+                            {copy.profile.subtitle}
                         </motion.p>
                         <motion.p custom={1.64} variants={fadeUp} className="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-                            {profile.description}
+                            {copy.profile.description}
                         </motion.p>
                         <motion.div custom={2.0} variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                             <PortfolioButton href="#projets">
-                                Voir mes projets
+                                {copy.home.projectsButton}
                                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </PortfolioButton>
                             <PortfolioButton href="/contact" variant="secondary">
-                                Me contacter
+                                {copy.home.contactButton}
                                 <Mail className="h-4 w-4" aria-hidden="true" />
                             </PortfolioButton>
                             <PortfolioButton href={profile.github} variant="ghost" external>
                                 <Code2 className="h-4 w-4" aria-hidden="true" />
-                                Voir GitHub
+                                {copy.home.githubButton}
                             </PortfolioButton>
                         </motion.div>
                     </motion.div>
@@ -106,7 +108,7 @@ const Home: React.FC = () => {
                             <div className="aspect-square overflow-hidden rounded-full border border-sky-200/20 bg-[radial-gradient(circle_at_35%_20%,rgba(56,189,248,0.22),transparent_32%),linear-gradient(145deg,#0f172a,#050814)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
                                 <img
                                     src="/images/profile-photo.png"
-                                    alt="Portrait de Youl Sansan Fulgence"
+                                    alt={copy.home.portraitAlt}
                                     className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                                 />
                             </div>
@@ -117,50 +119,27 @@ const Home: React.FC = () => {
 
             <motion.section id="apropos" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }} variants={sectionReveal} className="border-y border-white/10 bg-white/[0.025] px-5 py-24 sm:px-8 lg:px-10">
                 <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-                    <SectionTitle eyebrow="Profil" title="À propos de moi" />
+                    <SectionTitle eyebrow={copy.home.aboutEyebrow} title={copy.home.aboutTitle} />
                     <div className="space-y-6 text-base leading-8 text-slate-300">
-                        <p>
-                            Je suis <strong>Youl Sansan Fulgence</strong>, étudiant en Master 1 de <strong>Systèmes d’Information et Génie Logiciel (SIGL) à l’ESATIC</strong>.
-                        </p>
-                        <p>
-                            Titulaire d’une <strong>Licence en Sciences Informatiques, spécialité Bases de Données et Génie Logiciel (BDGL)</strong> à l’<strong>Université Félix Houphouët-Boigny (UFHB)</strong>, j’ai construit mon parcours autour de deux piliers complémentaires : <strong>les mathématiques et l’informatique</strong>.
-                        </p>
-                        <p>
-                            Cette double approche me permet d’aborder les problèmes avec à la fois <strong>rigueur, logique et capacité de conception</strong>.
-                        </p>
-                        <p>
-                            Aujourd’hui, ma formation d’ingénieur à l’ESATIC me permet d’approfondir mes compétences dans la <strong>conception et le développement de systèmes d’information</strong>, tout en m’orientant progressivement vers la <strong>Data Engineering, le Big Data, le Cloud Computing et l’Intelligence Artificielle</strong>.
-                        </p>
-                        <p>
-                            Je m’intéresse particulièrement à la manière dont les données peuvent être <strong>collectées, structurées, transformées et exploitées</strong> pour construire des solutions intelligentes et utiles.
-                        </p>
+                        {copy.home.aboutParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 
-                        <h3 className="text-xl font-bold text-white pt-4">Mon approche</h3>
-
-                        <p>
-                            Je cherche à ne pas seulement apprendre des technologies, mais à comprendre <strong>comment et pourquoi les utiliser</strong> pour résoudre efficacement des problèmes réels.
-                        </p>
-                        <p>
-                            Mon objectif est de construire progressivement un profil d’<strong>ingénieur capable de concevoir des solutions logicielles et data robustes, évolutives et adaptées aux besoins des organisations</strong>.
-                        </p>
-                        <p>
-                            À long terme, je souhaite évoluer dans des environnements technologiques exigeants et contribuer à des projets à fort impact, <strong>en Côte d’Ivoire comme à l’international</strong>.
-                        </p>
+                        <h3 className="pt-4 text-xl font-bold text-white">{copy.home.approachTitle}</h3>
+                        {copy.home.approachParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 
                         <div className="mt-12 space-y-12">
-                            <h3 className="text-2xl font-bold text-white border-b border-white/10 pb-4 italic">Mon parcours</h3>
+                            <h3 className="border-b border-white/10 pb-4 text-2xl font-bold italic text-white">{copy.home.journeyTitle}</h3>
 
                             {/* ESATIC SECTION */}
                             <div className="relative pl-8 border-l-2 border-blue-500/30">
                                 <div className="absolute -left-[9px] top-0 h-4 w-4 bg-blue-500 rounded-full shadow-[0_0_15px_rgba(59,130,246,0.5)]"></div>
                                 <div className="flex items-center gap-3 mb-2 text-blue-400">
                                     <GraduationCap className="h-6 w-6" />
-                                    <h4 className="text-lg font-black uppercase tracking-tighter">École Supérieure Africaine des TIC (ESATIC) — Parcours de formation d’ingénieur</h4>
+                                    <h4 className="text-lg font-black uppercase tracking-tighter">{copy.home.esaticTitle}</h4>
                                 </div>
-                                <p className="text-white font-bold italic mb-3">Systèmes d’Information et Génie Logiciel (SIGL) <span className="text-[10px] bg-blue-500/20 px-2 py-0.5 rounded-full not-italic ml-2 uppercase tracking-widest text-blue-300">Formation en cours</span></p>
-                                <p className="text-slate-400 text-sm mb-4 leading-relaxed">Je développe mes compétences en ingénierie informatique à travers des domaines tels que :</p>
+                                <p className="mb-3 font-bold italic text-white">{copy.home.esaticProgram} <span className="ml-2 rounded-full bg-blue-500/20 px-2 py-0.5 text-[10px] uppercase tracking-widest text-blue-300">{copy.home.inProgress}</span></p>
+                                <p className="mb-4 text-sm leading-relaxed text-slate-400">{copy.home.esaticDescription}</p>
                                 <div className="flex flex-wrap gap-2">
-                                    {["Software Engineering", "Bases de données", "Algorithmique", "Big Data", "Data Engineering", "Cloud Computing", "Intelligence Artificielle", "MLOps"].map((tech) => (
+                                    {copy.home.esaticTopics.map((tech) => (
                                         <span key={tech} className="text-[10px] font-black uppercase px-3 py-1 bg-white/5 border border-white/5 rounded-lg text-slate-300">{tech}</span>
                                     ))}
                                 </div>
@@ -171,31 +150,31 @@ const Home: React.FC = () => {
                                 <div className="absolute -left-[9px] top-0 h-4 w-4 bg-violet-500 rounded-full shadow-[0_0_15px_rgba(139,92,246,0.5)]"></div>
                                 <div className="flex items-center gap-3 mb-2 text-violet-400">
                                     <GraduationCap className="h-6 w-6" />
-                                    <h4 className="text-lg font-black uppercase tracking-tighter">Université Félix Houphouët-Boigny (UFHB) — Mathématiques-Informatique</h4>
+                                    <h4 className="text-lg font-black uppercase tracking-tighter">{copy.home.ufhbTitle}</h4>
                                 </div>
-                                <p className="text-white font-bold italic mb-4">Licence en Sciences Informatiques — Bases de Données et Génie Logiciel (BDGL)</p>
-                                <p className="text-slate-400 text-sm mb-6 leading-relaxed">Ma formation en Mathématiques-Informatique m’a permis d’acquérir des fondamentaux solides :</p>
+                                <p className="mb-4 font-bold italic text-white">{copy.home.degree}</p>
+                                <p className="mb-6 text-sm leading-relaxed text-slate-400">{copy.home.ufhbDescription}</p>
 
                                 <div className="grid md:grid-cols-2 gap-8">
                                     <div className="bg-white/[0.02] p-5 rounded-2xl border border-white/5 shadow-sm">
-                                        <h5 className="text-violet-300 font-black uppercase text-[10px] tracking-[0.2em] mb-4">Mathématiques</h5>
+                                        <h5 className="text-violet-300 font-black uppercase text-[10px] tracking-[0.2em] mb-4">{copy.home.mathematics}</h5>
                                         <ul className="grid grid-cols-1 gap-2 text-xs text-slate-400 font-medium">
-                                            {["Algèbre", "Analyse", "Probabilités", "Statistiques", "Statistique inférentielle", "Recherche opérationnelle"].map(item => (
+                                            {copy.home.mathematicsTopics.map(item => (
                                                 <li key={item} className="flex items-center gap-2"><CheckCircle2 className="h-3 w-3 text-violet-500/50" /> {item}</li>
                                             ))}
                                         </ul>
                                     </div>
                                     <div className="bg-white/[0.02] p-5 rounded-2xl border border-white/5 shadow-sm">
-                                        <h5 className="text-blue-300 font-black uppercase text-[10px] tracking-[0.2em] mb-4">Informatique</h5>
+                                        <h5 className="text-blue-300 font-black uppercase text-[10px] tracking-[0.2em] mb-4">{copy.home.computerScience}</h5>
                                         <ul className="grid grid-cols-2 gap-2 text-xs text-slate-400 font-medium">
-                                            {["Algorithmique", "Structures de données", "Programmation", "Bases de données", "Modélisation et conception", "MERISE / UML", "Génie logiciel", "Développement Web", "Systèmes et réseaux"].map(item => (
+                                            {copy.home.computerScienceTopics.map(item => (
                                                 <li key={item} className="flex items-center gap-2"><CheckCircle2 className="h-3 w-3 text-blue-500/50" /> {item}</li>
                                             ))}
                                         </ul>
                                     </div>
                                 </div>
                                 <p className="mt-8 text-sm text-slate-500 italic font-medium leading-relaxed">
-                                    Cette formation constitue aujourd’hui le socle sur lequel je construis mon parcours d’ingénieur orienté <strong>Data et Software Engineering</strong>.
+                                    {copy.home.foundation}
                                 </p>
                             </div>
                         </div>
@@ -206,35 +185,36 @@ const Home: React.FC = () => {
             <motion.section id="competences" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={sectionReveal} className="px-5 py-24 sm:px-8 lg:px-10">
                 <div className="mx-auto max-w-7xl">
                     <SectionTitle
-                        eyebrow="Domaines"
-                        title="Domaines d'expertise"
-                        description="Une base technique orientée conception, développement et exploitation de solutions logicielles et data."
+                        eyebrow={copy.home.domainsEyebrow}
+                        title={copy.home.domainsTitle}
+                        description={copy.home.domainsDescription}
                     />
                     <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         {expertiseDomains.map((domain) => {
                             const Icon = domain.icon;
+                            const details = copy.domainDetails[domain.title];
                             return (
                                 <motion.article key={domain.title} variants={sectionReveal} className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:bg-white/[0.055] hover:shadow-[0_22px_70px_rgba(56,189,248,0.10)] motion-reduce:transform-none">
                                     <div className="mb-8 flex items-center justify-between">
                                         <span className="text-sm font-semibold text-sky-300">{domain.number}</span>
                                         <Icon className="h-5 w-5 text-slate-400" aria-hidden="true" />
                                     </div>
-                                    <h3 className="text-lg font-semibold text-white">{domain.title}</h3>
-                                    <p className="mt-3 text-sm leading-6 text-slate-400">{domain.description}</p>
+                                    <h3 className="text-lg font-semibold text-white">{details.title}</h3>
+                                    <p className="mt-3 text-sm leading-6 text-slate-400">{details.description}</p>
                                 </motion.article>
                             );
                         })}
                     </div>
 
                     <div className="mt-20">
-                        <SectionTitle eyebrow="Stack" title="Technologies & outils" />
+                        <SectionTitle eyebrow={copy.home.stackEyebrow} title={copy.home.stackTitle} />
                         <div className="mt-10 grid gap-5 lg:grid-cols-3">
                             {skillCategories.slice(0, 3).map((skill) => (
                                 <SkillCard key={skill.title} skill={skill} />
                             ))}
                         </div>
                         <Link to="/skills" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-300 transition hover:text-sky-200 hover:translate-x-1 motion-reduce:transform-none">
-                            Voir toutes les compétences <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            {copy.home.allSkills} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                     </div>
                 </div>
@@ -244,12 +224,12 @@ const Home: React.FC = () => {
                 <div className="mx-auto max-w-7xl">
                     <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                         <SectionTitle
-                            eyebrow="Portfolio"
-                            title="Projets sélectionnés"
-                            description="Je transforme mes connaissances en projets concrets, en mettant l’accent sur la conception, le développement et le déploiement de solutions répondant à des problématiques réelles."
+                            eyebrow={copy.home.selectedProjectsEyebrow}
+                            title={copy.home.selectedProjectsTitle}
+                            description={copy.home.selectedProjectsDescription}
                         />
                         <Link to="/projects" className="inline-flex items-center gap-2 text-sm font-semibold text-sky-300 transition hover:text-sky-200 hover:translate-x-1 motion-reduce:transform-none">
-                            Tous les projets <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            {copy.home.allProjects} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                     </div>
                     <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -263,17 +243,17 @@ const Home: React.FC = () => {
             <motion.section id="contact" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={sectionReveal} className="px-5 py-24 sm:px-8 lg:px-10">
                 <div className="mx-auto max-w-5xl rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.12),transparent_34%),rgba(255,255,255,0.035)] p-8 text-center transition duration-300 hover:border-sky-300/30 sm:p-12">
                     <MapPin className="mx-auto mb-5 h-6 w-6 text-sky-300" aria-hidden="true" />
-                    <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Travaillons ensemble</h2>
+                    <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{copy.home.contactTitle}</h2>
                     <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-300">
-                        Vous avez un projet, une opportunité ou souhaitez échanger autour de la <strong>technologie, du développement logiciel, de la Data, du Cloud ou de l’Intelligence Artificielle</strong> ?
+                        {copy.home.contactParagraph}
                     </p>
                     <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-200 font-medium">
-                        N’hésitez pas à me contacter, je serais ravi d’échanger avec vous.
+                        {copy.home.contactFollowup}
                     </p>
                     <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                        <PortfolioButton href="/contact">Ouvrir la page contact</PortfolioButton>
+                        <PortfolioButton href="/contact">{copy.home.openContact}</PortfolioButton>
                         <PortfolioButton href={`mailto:${profile.email}`} variant="secondary">
-                            Envoyer un email
+                            {copy.home.sendEmail}
                         </PortfolioButton>
                     </div>
                 </div>

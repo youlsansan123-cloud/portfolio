@@ -1,5 +1,5 @@
 ﻿export interface Project {
-    id: string;
+    id: 'agrosentinel' | 'edumanager' | 'fixivoire';
     number: string;
     title: string;
     subtitle?: string;
