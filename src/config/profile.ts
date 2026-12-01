@@ -1,10 +1,10 @@
 ﻿export const profile = {
     name: 'Youl Sansan Fulgence',
     shortName: 'YSF',
-    title: "Élève-Ingénieur en Systèmes d'Information & Génie Logiciel (SIGL) à l'ESATIC",
+    title: "Étudiant en Master 1 Systèmes d'Information & Génie Logiciel (SIGL).",
     subtitle: 'Développeur Full-Stack',
     description:
-        'Je conçois et développe des solutions logicielles et data modernes, de la conception à la mise en production.',
+        'Je conçois des architectures distribuées, web & mobiles à la mise en production.',
     email: 'youlsansan123@gmail.com',
     linkedin: 'https://www.linkedin.com/in/fulgence-youl-5b4272308/',
     github: 'https://github.com/youlsansan123-cloud',
