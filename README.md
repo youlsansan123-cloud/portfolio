@@ -1,6 +1,10 @@
 # Portfolio — Youl Sansan Fulgence
 
-Portfolio professionnel de **Youl Sansan Fulgence**, développeur Full-Stack. Le site présente son profil, ses projets, ses compétences et ses informations de contact.
+Portfolio professionnel de **Youl Sansan Fulgence**, **Développeur Full-Stack**.
+
+Élève-ingénieur à l’ESATIC en **Data Engineering & Software Engineering**, spécialisé en **Big Data • Cloud • Intelligence Artificielle**.
+
+Le site présente mon profil, mes projets, mes compétences et mes informations de contact.
 
 ## Pages
 
