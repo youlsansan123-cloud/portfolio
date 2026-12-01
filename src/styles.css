@@ -1,0 +1,301 @@
+﻿@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    color-scheme: dark;
+    background: #050814;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    overflow-x: hidden;
+    background: #050814;
+}
+
+::selection {
+    background: rgba(56, 189, 248, 0.28);
+    color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.light body,
+.light .portfolio-shell,
+.light .portfolio-surface {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.light .portfolio-nav,
+.light .portfolio-mobile-menu {
+    border-color: rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
+}
+
+.light .portfolio-nav a,
+.light .portfolio-nav button,
+.light .portfolio-mobile-link,
+.light .portfolio-menu-button,
+.light .portfolio-contact-link,
+.light .portfolio-theme-toggle {
+    color: #0f172a;
+}
+
+.light .portfolio-nav-link:hover,
+.light .portfolio-mobile-link:hover,
+.light .portfolio-contact-link:hover,
+.light .portfolio-theme-toggle:hover {
+    background: rgba(14, 165, 233, 0.08);
+    color: #0369a1;
+}
+
+.light .portfolio-logo {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.light .portfolio-surface,
+.light .portfolio-surface section {
+    background-color: #f8fafc;
+}
+
+.light .portfolio-surface h1,
+.light .portfolio-surface h2,
+.light .portfolio-surface h3,
+.light .portfolio-surface .text-white {
+    color: #0f172a;
+}
+
+.light .portfolio-surface .text-slate-300,
+.light .portfolio-surface .text-slate-400 {
+    color: #475569;
+}
+
+.light .portfolio-surface .text-slate-200 {
+    color: #1e293b;
+}
+
+.light .portfolio-surface .border-white\/10 {
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+.light .portfolio-surface .bg-white\/\[0\.025\],
+.light .portfolio-surface .bg-white\/\[0\.035\],
+.light .portfolio-surface .bg-white\/\[0\.04\],
+.light .portfolio-surface .bg-white\/\[0\.045\] {
+    background-color: rgba(255, 255, 255, 0.72);
+}
+
+/* Portfolio light theme coverage */
+.light {
+    color-scheme: light;
+    background: #f8fafc;
+}
+
+.dark {
+    color-scheme: dark;
+    background: #050814;
+}
+
+.light body {
+    background: #f8fafc;
+}
+
+.light .portfolio-shell {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.light .portfolio-shell main,
+.light .portfolio-surface {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.light .portfolio-shell section[class*="bg-[#050814]"],
+.light .portfolio-shell main[class*="bg-[#050814]"] {
+    background-color: #f8fafc;
+}
+
+.light .portfolio-shell .bg-\[\#050814\] {
+    background-color: #f8fafc;
+}
+
+.light .portfolio-shell .bg-\[\#070b18\]\/80,
+.light .portfolio-shell .bg-\[\#070b18\]\/95 {
+    background-color: rgba(255, 255, 255, 0.86);
+}
+
+.light .portfolio-shell .bg-slate-950\/40,
+.light .portfolio-shell .bg-slate-950\/60 {
+    background-color: rgba(255, 255, 255, 0.78);
+}
+
+.light .portfolio-shell .bg-slate-900 {
+    background-color: #e2e8f0;
+}
+
+.light .portfolio-shell .bg-white\/\[0\.025\],
+.light .portfolio-shell .bg-white\/\[0\.035\],
+.light .portfolio-shell .bg-white\/\[0\.04\],
+.light .portfolio-shell .bg-white\/\[0\.045\],
+.light .portfolio-shell .bg-white\/\[0\.055\],
+.light .portfolio-shell .bg-white\/\[0\.07\] {
+    background-color: rgba(255, 255, 255, 0.78);
+}
+
+.light .portfolio-shell .border-white\/10,
+.light .portfolio-shell .border-white\/12 {
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+.light .portfolio-shell .border-sky-200\/20,
+.light .portfolio-shell .border-sky-300\/20 {
+    border-color: rgba(2, 132, 199, 0.22);
+}
+
+.light .portfolio-shell .text-white,
+.light .portfolio-shell h1,
+.light .portfolio-shell h2,
+.light .portfolio-shell h3 {
+    color: #0f172a;
+}
+
+.light .portfolio-shell .text-slate-200 {
+    color: #1e293b;
+}
+
+.light .portfolio-shell .text-slate-300,
+.light .portfolio-shell .text-slate-400 {
+    color: #475569;
+}
+
+.light .portfolio-shell .text-slate-500 {
+    color: #64748b;
+}
+
+.light .portfolio-shell .text-sky-100,
+.light .portfolio-shell .text-sky-200,
+.light .portfolio-shell .text-sky-300,
+.light .portfolio-shell .text-sky-300\/80 {
+    color: #0369a1;
+}
+
+.light .portfolio-shell .text-violet-300 {
+    color: #7c3aed;
+}
+
+.light .portfolio-shell .bg-sky-300\/10 {
+    background-color: rgba(14, 165, 233, 0.1);
+}
+
+.light .portfolio-shell .bg-sky-400 {
+    background-color: #0284c7;
+    color: #ffffff;
+}
+
+.light .portfolio-shell .hover\:bg-sky-300:hover {
+    background-color: #0369a1;
+    color: #ffffff;
+}
+
+.light .portfolio-shell .shadow-black\/20,
+.light .portfolio-shell .shadow-black\/30 {
+    --tw-shadow-color: rgba(15, 23, 42, 0.12);
+}
+
+.light .portfolio-nav,
+.light .portfolio-mobile-menu {
+    border-color: rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
+}
+
+.light .portfolio-logo {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.light .portfolio-nav a,
+.light .portfolio-nav button,
+.light .portfolio-mobile-link,
+.light .portfolio-menu-button,
+.light .portfolio-contact-link,
+.light .portfolio-theme-toggle {
+    color: #0f172a;
+}
+
+.light .portfolio-nav-link:hover,
+.light .portfolio-mobile-link:hover,
+.light .portfolio-contact-link:hover,
+.light .portfolio-theme-toggle:hover {
+    background: rgba(14, 165, 233, 0.08);
+    color: #0369a1;
+}
+
+.light .portfolio-contact-link,
+.light .portfolio-theme-toggle,
+.light .portfolio-menu-button {
+    border-color: rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.light footer.bg-\[\#050814\] {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+.light .profile-halo {
+    background-color: rgba(14, 165, 233, 0.2);
+}
+
+.light .profile-ring {
+    border-color: rgba(2, 132, 199, 0.38);
+    box-shadow: 0 0 30px rgba(14, 165, 233, 0.28), inset 0 0 24px rgba(124, 58, 237, 0.1);
+}
+
+.light .profile-orbit {
+    background: conic-gradient(from 0deg, rgba(14, 165, 233, 0), rgba(2, 132, 199, 0.9), rgba(124, 58, 237, 0.72), rgba(14, 165, 233, 0));
+}
+
+.light input,
+.light textarea,
+.light select {
+    color: #0f172a;
+    background-color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Fix placeholders for both modes to ensure visibility on light backgrounds (like the Register card) */
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
