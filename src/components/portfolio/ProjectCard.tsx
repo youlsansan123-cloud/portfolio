@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Code2, Eye } from 'lucide-react';
+import { ArrowUpRight, Code2, Eye, Rocket } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { type Project } from '@/data/projects';
 import PortfolioButton from './PortfolioButton';
@@ -11,7 +11,15 @@ import { useLanguage } from '@/context/LanguageContext';
 const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
     const { copy } = useLanguage();
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const details = copy.projectDetails[project.id];
+    const details = copy.projectDetails[project.id] as {
+        title?: string;
+        subtitle?: string;
+        description: string;
+        achievements: readonly string[];
+        demoLabel?: string;
+        githubLabel?: string;
+    };
+    const displayTitle = details.title ?? project.title;
 
     return (
         <>
@@ -48,13 +56,13 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                         <span className="shrink-0 text-sky-300">{project.number}</span>
                     </div>
 
-                    <h3 className="text-xl font-semibold text-white">
+                    <h3 className="text-lg font-semibold leading-snug text-white sm:text-xl">
                         <button
                             type="button"
                             onClick={() => setIsModalOpen(true)}
                             className="cursor-pointer text-left transition hover:text-sky-300"
                         >
-                            {project.title}
+                            {displayTitle}
                         </button>
                     </h3>
                     {details.subtitle && (
@@ -92,25 +100,10 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                     </div>
 
                     <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
-                        <button
-                            type="button"
-                            onClick={() => setIsModalOpen(true)}
-                            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-sky-300/50 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
-                        >
-                            <Eye className="h-4 w-4" aria-hidden="true" />
-                            {copy.projectCard.details}
-                        </button>
-
-                        {project.github && (
-                            <PortfolioButton href={project.github} variant="secondary" external>
-                                <Code2 className="h-4 w-4" aria-hidden="true" />
-                                GitHub
-                            </PortfolioButton>
-                        )}
-
                         {project.demo ? (
                             <PortfolioButton href={project.demo} variant="primary" external>
-                                {copy.projectCard.viewProject}
+                                {details.demoLabel ? <Rocket className="h-4 w-4" aria-hidden="true" /> : null}
+                                {details.demoLabel ?? copy.projectCard.viewProject}
                                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                             </PortfolioButton>
                         ) : (
@@ -119,6 +112,22 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                                 {copy.projectCard.inProgress}
                             </span>
                         )}
+
+                        {project.github && (
+                            <PortfolioButton href={project.github} variant="secondary" external>
+                                <Code2 className="h-4 w-4" aria-hidden="true" />
+                                {details.githubLabel ?? 'GitHub'}
+                            </PortfolioButton>
+                        )}
+
+                        <button
+                            type="button"
+                            onClick={() => setIsModalOpen(true)}
+                            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-sky-300/50 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+                        >
+                            <Eye className="h-4 w-4" aria-hidden="true" />
+                            {copy.projectCard.details}
+                        </button>
                     </div>
                 </div>
             </article>

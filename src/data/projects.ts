@@ -1,5 +1,5 @@
 export interface Project {
-    id: 'agrosentinel' | 'edumanager' | 'fixivoire';
+    id: 'dataflow360' | 'agrosentinel' | 'edumanager' | 'fixivoire';
     number: string;
     title: string;
     subtitle?: string;
@@ -16,8 +16,36 @@ export interface Project {
 
 export const projects: Project[] = [
     {
-        id: 'agrosentinel',
+        id: 'dataflow360',
         number: '01',
+        title: 'DataFlow 360 — Supervision temps réel et analytique des ventes (Architecture Lambda)',
+        subtitle: 'Big Data · Architecture Lambda · Docker & Cloud',
+        description:
+            "Plateforme Big Data d'ingestion temps réel et d'analytique batch basée sur une Architecture Lambda complète (Speed Layer, Batch Layer et Serving Layer), déployable en cluster Docker local et en démo interactive cloud.",
+        image: '/images/projects/dataflow360.jpg',
+        technologies: [
+            'Apache Kafka',
+            'Apache Spark',
+            'Hadoop HDFS',
+            'PostgreSQL',
+            'Parquet',
+            'Docker',
+            'Streamlit',
+        ],
+        achievements: [
+            'Speed Layer : ingestion temps réel des transactions JSON via Apache Kafka et écriture atomique en Parquet (Snappy)',
+            'Batch Layer : traitement distribué Apache Spark et stockage Hadoop HDFS pour le nettoyage et les agrégations historiques',
+            'Serving Layer : tables analytiques pré-calculées sous PostgreSQL pour une consultation BI instantanée',
+            'Orchestration complète par Docker Compose (4 services actifs) et tableau de bord interactif Streamlit',
+        ],
+        github: 'https://github.com/youlsansan123-cloud/DataFlow360-BigData-Lambda',
+        demo: import.meta.env.VITE_DATAFLOW360_URL || 'https://dataflow360-bigdata-lambda-drxxupfxqndnyy9eaqtrhp.streamlit.app/',
+        category: 'Data',
+        completion: 100,
+    },
+    {
+        id: 'agrosentinel',
+        number: '02',
         title: 'AgroSentinel',
         subtitle: 'Projet d’hackathon — VIBEATHON CÔTE D’IVOIRE',
         description:
@@ -37,7 +65,7 @@ export const projects: Project[] = [
     },
     {
         id: 'edumanager',
-        number: '02',
+        number: '03',
         title: 'EduManager',
         subtitle: 'Plateforme de gestion scolaire',
         description:
@@ -60,7 +88,7 @@ export const projects: Project[] = [
     },
     {
         id: 'fixivoire',
-        number: '03',
+        number: '04',
         title: 'FixIvoire',
         subtitle: 'Mise en relation clients-prestataires',
         description:

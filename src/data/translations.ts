@@ -28,7 +28,7 @@ export const translations = {
             highlights: [
                 { label: 'Formation', value: 'Master 1 SIGL · ESATIC' },
                 { label: 'Spécialité', value: 'Full-Stack · Data & IA' },
-                { label: 'Réalisations', value: '3+ Solutions conçues' },
+                { label: 'Réalisations', value: '4+ Solutions conçues' },
                 { label: 'Localisation', value: 'Abidjan · Remote' },
             ],
             portraitAlt: 'Portrait de Youl Sansan Fulgence',
@@ -128,6 +128,20 @@ export const translations = {
             inProgress: 'En cours de développement',
         },
         projectDetails: {
+            dataflow360: {
+                title: 'DataFlow 360 — Supervision temps réel et analytique des ventes (Architecture Lambda)',
+                subtitle: 'Big Data · Architecture Lambda · Cluster Docker',
+                description:
+                    'Plateforme Big Data de supervision temps réel et d’analytique des ventes reposant sur une Architecture Lambda complète (Speed Layer Kafka/Parquet, Batch Layer Spark/HDFS et Serving Layer PostgreSQL), orchestrée par Docker et visualisée via Streamlit.',
+                achievements: [
+                    'Speed Layer : ingestion temps réel des transactions JSON via Apache Kafka et ajout atomique en Parquet (Snappy)',
+                    'Batch Layer : traitement distribué Apache Spark et stockage Hadoop HDFS pour les agrégations historiques',
+                    'Serving Layer : tables KPI pré-calculées dans PostgreSQL pour une consultation analytique instantanée',
+                    'Mode Docker complet (4 services actifs en local) + démo interactive Streamlit déployée en ligne',
+                ],
+                demoLabel: 'Tester la démo en direct',
+                githubLabel: "Voir le code & l'architecture",
+            },
             agrosentinel: {
                 subtitle: 'Projet de hackathon — VIBEATHON CÔTE D’IVOIRE',
                 description: 'Solution basée sur l’intelligence artificielle destinée à détecter les maladies de cultures comme le cacao, la mangue et la tomate. Projet réalisé en équipe dans le cadre d’un hackathon.',
@@ -194,7 +208,7 @@ export const translations = {
             highlights: [
                 { label: 'Education', value: 'Master 1 SIGL · ESATIC' },
                 { label: 'Focus', value: 'Full-Stack · Data & AI' },
-                { label: 'Projects', value: '3+ Built solutions' },
+                { label: 'Projects', value: '4+ Built solutions' },
                 { label: 'Location', value: 'Abidjan · Remote' },
             ],
             portraitAlt: 'Portrait of Youl Sansan Fulgence',
@@ -294,6 +308,20 @@ export const translations = {
             inProgress: 'In development',
         },
         projectDetails: {
+            dataflow360: {
+                title: 'DataFlow 360 — Real-Time Monitoring & Sales Analytics (Lambda Architecture)',
+                subtitle: 'Big Data · Lambda Architecture · Docker Cluster',
+                description:
+                    'End-to-end Big Data platform for real-time sales monitoring and batch analytics built on a complete Lambda Architecture (Kafka/Parquet Speed Layer, Spark/HDFS Batch Layer, and PostgreSQL Serving Layer), orchestrated with Docker and visualized in Streamlit.',
+                achievements: [
+                    'Speed Layer: real-time JSON transaction ingestion via Apache Kafka with atomic Parquet (Snappy) writes',
+                    'Batch Layer: distributed Apache Spark processing on Hadoop HDFS for historical aggregations',
+                    'Serving Layer: pre-computed analytical KPI tables in PostgreSQL for instant BI querying',
+                    'Full local Docker Compose cluster (4 active services) plus interactive cloud Streamlit demo',
+                ],
+                demoLabel: 'Try live demo',
+                githubLabel: 'View code & architecture',
+            },
             agrosentinel: {
                 subtitle: 'Hackathon project — VIBEATHON CÔTE D’IVOIRE',
                 description: 'An AI-powered solution to detect diseases in crops such as cocoa, mango, and tomato. Built collaboratively as part of a hackathon.',

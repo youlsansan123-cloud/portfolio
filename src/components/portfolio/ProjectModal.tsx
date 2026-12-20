@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowUpRight, CheckCircle2, Code2, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Code2, Rocket, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { type Project } from '@/data/projects';
 import { useLanguage } from '@/context/LanguageContext';
@@ -31,7 +31,16 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
         };
     }, [project, onClose]);
 
-    const details = project ? copy.projectDetails[project.id] : null;
+    const details = project
+        ? (copy.projectDetails[project.id] as {
+              title?: string;
+              subtitle?: string;
+              description: string;
+              achievements: readonly string[];
+              demoLabel?: string;
+              githubLabel?: string;
+          })
+        : null;
 
     return (
         <AnimatePresence>
@@ -75,7 +84,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                             </div>
 
                             <h3 id="project-modal-title" className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                                {project.title}
+                                {details.title ?? project.title}
                             </h3>
                             {details.subtitle && (
                                 <p className="mt-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-sky-300">
@@ -139,15 +148,10 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                             </div>
 
                             <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
-                                {project.github && (
-                                    <PortfolioButton href={project.github} variant="secondary" external>
-                                        <Code2 className="h-4 w-4" aria-hidden="true" />
-                                        GitHub
-                                    </PortfolioButton>
-                                )}
                                 {project.demo ? (
                                     <PortfolioButton href={project.demo} variant="primary" external>
-                                        {copy.projectCard.viewProject}
+                                        {details.demoLabel ? <Rocket className="h-4 w-4" aria-hidden="true" /> : null}
+                                        {details.demoLabel ?? copy.projectCard.viewProject}
                                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                                     </PortfolioButton>
                                 ) : (
@@ -155,6 +159,12 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                                         <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
                                         {copy.projectCard.inProgress}
                                     </span>
+                                )}
+                                {project.github && (
+                                    <PortfolioButton href={project.github} variant="secondary" external>
+                                        <Code2 className="h-4 w-4" aria-hidden="true" />
+                                        {details.githubLabel ?? 'GitHub'}
+                                    </PortfolioButton>
                                 )}
                             </div>
                         </div>

@@ -293,7 +293,7 @@ const Home: React.FC = () => {
                             {copy.home.allProjects} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                     </div>
-                    <div className="mt-12 grid gap-6 lg:grid-cols-3">
+                    <div className="mt-12 grid gap-6 md:grid-cols-2">
                         {projects.map((project) => (
                             <ProjectCard key={project.id} project={project} />
                         ))}
