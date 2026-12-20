@@ -1,5 +1,5 @@
-﻿import React from 'react';
-import { ArrowRight, CheckCircle2, Code2, GraduationCap, Mail, MapPin, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Check, CheckCircle2, Code2, Copy, Download, GraduationCap, Mail, MapPin, Sparkles } from 'lucide-react';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { profile } from '@/config/profile';
@@ -7,16 +7,18 @@ import { expertiseDomains, skillCategories } from '@/data/skills';
 import { projects } from '@/data/projects';
 import PortfolioButton from '@/components/portfolio/PortfolioButton';
 import ProjectCard from '@/components/portfolio/ProjectCard';
+import ProfilePortrait from '@/components/portfolio/ProfilePortrait';
 import SectionTitle from '@/components/portfolio/SectionTitle';
 import SkillCard from '@/components/portfolio/SkillCard';
+import SpotlightCard from '@/components/portfolio/SpotlightCard';
 import { useLanguage } from '@/context/LanguageContext';
 
 const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 0, y: 20 },
     visible: (delay = 0) => ({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.82, delay, ease: [0.22, 1, 0.36, 1] as const },
+        transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const },
     }),
 };
 
@@ -24,24 +26,35 @@ const staggerContainer: Variants = {
     hidden: {},
     visible: {
         transition: {
-            staggerChildren: 0.2,
-            delayChildren: 0.08,
+            staggerChildren: 0.08,
+            delayChildren: 0.04,
         },
     },
 };
 
 const sectionReveal: Variants = {
-    hidden: { opacity: 0, y: 34 },
+    hidden: { opacity: 0, y: 24 },
     visible: {
         opacity: 1,
         y: 0,
-        transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const },
+        transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] as const },
     },
 };
 
 const Home: React.FC = () => {
     const shouldReduceMotion = useReducedMotion();
     const { copy } = useLanguage();
+    const [copied, setCopied] = useState(false);
+
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(profile.email);
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 2200);
+        } catch {
+            // Clipboard API fallback ignored silently
+        }
+    };
 
     return (
         <main className="portfolio-surface overflow-hidden bg-[#050814] text-white">
@@ -51,69 +64,93 @@ const Home: React.FC = () => {
                     className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(56,189,248,0.16),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(124,58,237,0.13),transparent_28%)] motion-reduce:transform-none"
                     initial={{ opacity: 0 }}
                     animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, backgroundPosition: ['0% 0%', '8% 5%', '0% 0%'] }}
-                    transition={{ opacity: { duration: 1.3, delay: 2.65 }, backgroundPosition: { duration: 18, repeat: Infinity, ease: 'easeInOut' } }}
+                    transition={{ opacity: { duration: 0.8, delay: 0.1 }, backgroundPosition: { duration: 18, repeat: Infinity, ease: 'easeInOut' } }}
                 />
                 <motion.div
                     aria-hidden="true"
                     className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ duration: 1.4, delay: 2.9 }}
+                    transition={{ duration: 0.9, delay: 0.2 }}
                 />
 
-                <div className="mx-auto grid min-h-[calc(100vh-7rem)] max-w-7xl items-center gap-14 py-12 lg:grid-cols-[1.1fr_0.9fr]">
-                    <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-                        <motion.p custom={0.2} variants={fadeUp} className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-200">
-                            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                            {copy.home.greeting}
-                        </motion.p>
-                        <motion.h1 custom={0.58} variants={fadeUp} className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
-                            {profile.name}
-                        </motion.h1>
-                        <motion.p custom={0.94} variants={fadeUp} className="mt-6 max-w-3xl text-xl font-medium leading-8 text-slate-200 sm:text-2xl">
-                            {copy.profile.title}
-                        </motion.p>
-                        <motion.p custom={1.28} variants={fadeUp} className="mt-5 inline-flex w-fit rounded-full border border-sky-300/20 bg-sky-300/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-sky-200 sm:text-base">
-                            {copy.profile.subtitle}
-                        </motion.p>
-                        <motion.p custom={1.64} variants={fadeUp} className="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-                            {copy.profile.description}
-                        </motion.p>
-                        <motion.div custom={2.0} variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                            <PortfolioButton href="#projets">
-                                {copy.home.projectsButton}
-                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                            </PortfolioButton>
-                            <PortfolioButton href="/contact" variant="secondary">
-                                {copy.home.contactButton}
-                                <Mail className="h-4 w-4" aria-hidden="true" />
-                            </PortfolioButton>
-                            <PortfolioButton href={profile.github} variant="ghost" external>
-                                <Code2 className="h-4 w-4" aria-hidden="true" />
-                                {copy.home.githubButton}
-                            </PortfolioButton>
+                <div className="mx-auto flex min-h-[calc(100vh-7rem)] max-w-7xl flex-col justify-center py-12">
+                    <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+                        <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
+                            <motion.div custom={0.02} variants={fadeUp} className="mb-5 flex flex-wrap items-center gap-2.5">
+                                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wide text-emerald-300">
+                                    <span className="relative flex h-2 w-2" aria-hidden="true">
+                                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
+                                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                                    </span>
+                                    {copy.home.availability}
+                                </span>
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-sky-200">
+                                    <Sparkles className="h-3 w-3" aria-hidden="true" />
+                                    {copy.home.greeting}
+                                </span>
+                            </motion.div>
+                            <motion.h1 custom={0.12} variants={fadeUp} className="hero-name max-w-4xl bg-gradient-to-r from-white via-white to-sky-200 bg-clip-text text-4xl font-bold leading-[1.08] tracking-tight text-transparent sm:text-6xl lg:text-7xl">
+                                {profile.name}
+                            </motion.h1>
+                            <motion.p custom={0.2} variants={fadeUp} className="mt-6 max-w-3xl text-xl font-medium leading-8 text-slate-200 sm:text-2xl">
+                                {copy.profile.title}
+                            </motion.p>
+                            <motion.p custom={0.28} variants={fadeUp} className="mt-5 inline-flex w-fit rounded-full border border-sky-300/25 bg-sky-300/10 px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-200 sm:text-sm">
+                                {copy.profile.subtitle}
+                            </motion.p>
+                            <motion.p custom={0.36} variants={fadeUp} className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+                                {copy.profile.description}
+                            </motion.p>
+                            <motion.div custom={0.44} variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                                <PortfolioButton href="#projets">
+                                    {copy.home.projectsButton}
+                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                </PortfolioButton>
+                                <PortfolioButton href="/contact" variant="secondary">
+                                    {copy.home.contactButton}
+                                    <Mail className="h-4 w-4" aria-hidden="true" />
+                                </PortfolioButton>
+                                {profile.cvUrl && (
+                                    <PortfolioButton href={profile.cvUrl} variant="secondary" external>
+                                        <Download className="h-4 w-4" aria-hidden="true" />
+                                        {copy.home.cvButton}
+                                    </PortfolioButton>
+                                )}
+                                <PortfolioButton href={profile.github} variant="ghost" external>
+                                    <Code2 className="h-4 w-4" aria-hidden="true" />
+                                    {copy.home.githubButton}
+                                </PortfolioButton>
+                            </motion.div>
                         </motion.div>
-                    </motion.div>
 
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.96 }}
-                        animate={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1, y: [0, -10, 0] }}
-                        transition={{ opacity: { duration: 0.95, delay: 2.42 }, scale: { duration: 0.95, delay: 2.42 }, y: { duration: 7.5, repeat: Infinity, ease: 'easeInOut', delay: 3.2 } }}
-                        className="relative z-10 mx-auto w-full max-w-md overflow-visible motion-reduce:transform-none"
+                        <ProfilePortrait
+                            alt={copy.home.portraitAlt}
+                            roleLabel="ESATIC · M1 SIGL"
+                            locationLabel="Abidjan, CI"
+                        />
+                    </div>
+
+                    <motion.dl
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                        className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-4"
                     >
-                        <div className="profile-halo pointer-events-none absolute -inset-10 -z-10 rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true" />
-                        <div className="profile-orbit pointer-events-none absolute -inset-5 z-0 rounded-full" aria-hidden="true" />
-                        <div className="profile-ring pointer-events-none absolute -inset-5 z-0 rounded-full" aria-hidden="true" />
-                        <div className="group relative z-10 mx-auto aspect-square w-full max-w-[22rem] rounded-full border border-white/10 bg-white/[0.045] p-5 shadow-2xl shadow-black/30 transition duration-500 hover:scale-[1.025] hover:border-sky-300/35 hover:shadow-[0_25px_90px_rgba(56,189,248,0.22)] motion-reduce:transform-none">
-                            <div className="aspect-square overflow-hidden rounded-full border border-sky-200/20 bg-[radial-gradient(circle_at_35%_20%,rgba(56,189,248,0.22),transparent_32%),linear-gradient(145deg,#0f172a,#050814)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
-                                <img
-                                    src="/images/profile-photo.png"
-                                    alt={copy.home.portraitAlt}
-                                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                                />
+                        {copy.home.highlights.map((item) => (
+                            <div
+                                key={item.label}
+                                className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 backdrop-blur-sm transition duration-300 hover:border-sky-300/30 hover:bg-white/[0.05]"
+                            >
+                                <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+                                    {item.label}
+                                </dt>
+                                <dd className="mt-1.5 text-sm font-semibold text-white sm:text-base">
+                                    {item.value}
+                                </dd>
                             </div>
-                        </div>
-                    </motion.div>
+                        ))}
+                    </motion.dl>
                 </div>
             </section>
 
@@ -126,56 +163,73 @@ const Home: React.FC = () => {
                         <h3 className="pt-4 text-xl font-bold text-white">{copy.home.approachTitle}</h3>
                         {copy.home.approachParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 
-                        <div className="mt-12 space-y-12">
-                            <h3 className="border-b border-white/10 pb-4 text-2xl font-bold italic text-white">{copy.home.journeyTitle}</h3>
+                        <div className="mt-12 space-y-8">
+                            <h3 className="border-b border-white/10 pb-4 text-2xl font-bold text-white">{copy.home.journeyTitle}</h3>
 
                             {/* ESATIC SECTION */}
-                            <div className="relative pl-8 border-l-2 border-blue-500/30">
-                                <div className="absolute -left-[9px] top-0 h-4 w-4 bg-blue-500 rounded-full shadow-[0_0_15px_rgba(59,130,246,0.5)]"></div>
-                                <div className="flex items-center gap-3 mb-2 text-blue-400">
-                                    <GraduationCap className="h-6 w-6" />
-                                    <h4 className="text-lg font-black uppercase tracking-tighter">{copy.home.esaticTitle}</h4>
-                                </div>
-                                <p className="mb-3 font-bold italic text-white">{copy.home.esaticProgram} <span className="ml-2 rounded-full bg-blue-500/20 px-2 py-0.5 text-[10px] uppercase tracking-widest text-blue-300">{copy.home.inProgress}</span></p>
-                                <p className="mb-4 text-sm leading-relaxed text-slate-400">{copy.home.esaticDescription}</p>
-                                <div className="flex flex-wrap gap-2">
-                                    {copy.home.esaticTopics.map((tech) => (
-                                        <span key={tech} className="text-[10px] font-black uppercase px-3 py-1 bg-white/5 border border-white/5 rounded-lg text-slate-300">{tech}</span>
-                                    ))}
+                            <div className="relative pl-8 border-l-2 border-sky-400/35">
+                                <div className="absolute -left-[9px] top-1 h-4 w-4 rounded-full bg-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.55)]" />
+                                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                                    <div className="mb-2 flex items-center gap-3 text-sky-300">
+                                        <GraduationCap className="h-5 w-5 shrink-0" aria-hidden="true" />
+                                        <h4 className="text-base font-bold tracking-tight sm:text-lg">{copy.home.esaticTitle}</h4>
+                                    </div>
+                                    <p className="mb-3 flex flex-wrap items-center gap-2 font-semibold text-white">
+                                        <span>{copy.home.esaticProgram}</span>
+                                        <span className="rounded-full border border-sky-400/30 bg-sky-400/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-sky-300">
+                                            {copy.home.inProgress}
+                                        </span>
+                                    </p>
+                                    <p className="mb-4 text-sm leading-relaxed text-slate-400">{copy.home.esaticDescription}</p>
+                                    <div className="flex flex-wrap gap-2">
+                                        {copy.home.esaticTopics.map((tech) => (
+                                            <span key={tech} className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] font-medium text-slate-300">
+                                                {tech}
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
 
                             {/* UFHB SECTION */}
-                            <div className="relative pl-8 border-l-2 border-violet-500/30">
-                                <div className="absolute -left-[9px] top-0 h-4 w-4 bg-violet-500 rounded-full shadow-[0_0_15px_rgba(139,92,246,0.5)]"></div>
-                                <div className="flex items-center gap-3 mb-2 text-violet-400">
-                                    <GraduationCap className="h-6 w-6" />
-                                    <h4 className="text-lg font-black uppercase tracking-tighter">{copy.home.ufhbTitle}</h4>
-                                </div>
-                                <p className="mb-4 font-bold italic text-white">{copy.home.degree}</p>
-                                <p className="mb-6 text-sm leading-relaxed text-slate-400">{copy.home.ufhbDescription}</p>
+                            <div className="relative pl-8 border-l-2 border-violet-400/35">
+                                <div className="absolute -left-[9px] top-1 h-4 w-4 rounded-full bg-violet-400 shadow-[0_0_15px_rgba(139,92,246,0.55)]" />
+                                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                                    <div className="mb-2 flex items-center gap-3 text-violet-300">
+                                        <GraduationCap className="h-5 w-5 shrink-0" aria-hidden="true" />
+                                        <h4 className="text-base font-bold tracking-tight sm:text-lg">{copy.home.ufhbTitle}</h4>
+                                    </div>
+                                    <p className="mb-3 font-semibold text-white">{copy.home.degree}</p>
+                                    <p className="mb-5 text-sm leading-relaxed text-slate-400">{copy.home.ufhbDescription}</p>
 
-                                <div className="grid md:grid-cols-2 gap-8">
-                                    <div className="bg-white/[0.02] p-5 rounded-2xl border border-white/5 shadow-sm">
-                                        <h5 className="text-violet-300 font-black uppercase text-[10px] tracking-[0.2em] mb-4">{copy.home.mathematics}</h5>
-                                        <ul className="grid grid-cols-1 gap-2 text-xs text-slate-400 font-medium">
-                                            {copy.home.mathematicsTopics.map(item => (
-                                                <li key={item} className="flex items-center gap-2"><CheckCircle2 className="h-3 w-3 text-violet-500/50" /> {item}</li>
-                                            ))}
-                                        </ul>
+                                    <div className="grid gap-5 md:grid-cols-2">
+                                        <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+                                            <h5 className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-violet-300">{copy.home.mathematics}</h5>
+                                            <ul className="grid grid-cols-1 gap-2 text-xs font-medium text-slate-400">
+                                                {copy.home.mathematicsTopics.map((item) => (
+                                                    <li key={item} className="flex items-center gap-2">
+                                                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-violet-400/70" aria-hidden="true" />
+                                                        {item}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                        <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+                                            <h5 className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-sky-300">{copy.home.computerScience}</h5>
+                                            <ul className="grid grid-cols-2 gap-2 text-xs font-medium text-slate-400">
+                                                {copy.home.computerScienceTopics.map((item) => (
+                                                    <li key={item} className="flex items-center gap-2">
+                                                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-sky-400/70" aria-hidden="true" />
+                                                        {item}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
                                     </div>
-                                    <div className="bg-white/[0.02] p-5 rounded-2xl border border-white/5 shadow-sm">
-                                        <h5 className="text-blue-300 font-black uppercase text-[10px] tracking-[0.2em] mb-4">{copy.home.computerScience}</h5>
-                                        <ul className="grid grid-cols-2 gap-2 text-xs text-slate-400 font-medium">
-                                            {copy.home.computerScienceTopics.map(item => (
-                                                <li key={item} className="flex items-center gap-2"><CheckCircle2 className="h-3 w-3 text-blue-500/50" /> {item}</li>
-                                            ))}
-                                        </ul>
-                                    </div>
+                                    <p className="mt-6 text-sm italic leading-relaxed text-slate-400">
+                                        {copy.home.foundation}
+                                    </p>
                                 </div>
-                                <p className="mt-8 text-sm text-slate-500 italic font-medium leading-relaxed">
-                                    {copy.home.foundation}
-                                </p>
                             </div>
                         </div>
                     </div>
@@ -189,19 +243,26 @@ const Home: React.FC = () => {
                         title={copy.home.domainsTitle}
                         description={copy.home.domainsDescription}
                     />
-                    <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                        {expertiseDomains.map((domain) => {
+                    <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+                        {expertiseDomains.map((domain, index) => {
                             const Icon = domain.icon;
                             const details = copy.domainDetails[domain.title];
+                            const bentoSpan = index < 2 ? 'lg:col-span-3' : 'lg:col-span-2';
                             return (
-                                <motion.article key={domain.title} variants={sectionReveal} className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:bg-white/[0.055] hover:shadow-[0_22px_70px_rgba(56,189,248,0.10)] motion-reduce:transform-none">
-                                    <div className="mb-8 flex items-center justify-between">
-                                        <span className="text-sm font-semibold text-sky-300">{domain.number}</span>
-                                        <Icon className="h-5 w-5 text-slate-400" aria-hidden="true" />
-                                    </div>
-                                    <h3 className="text-lg font-semibold text-white">{details.title}</h3>
-                                    <p className="mt-3 text-sm leading-6 text-slate-400">{details.description}</p>
-                                </motion.article>
+                                <motion.div key={domain.title} variants={sectionReveal} className={bentoSpan}>
+                                    <SpotlightCard className="h-full p-6 sm:p-7">
+                                        <div className="mb-7 flex items-center justify-between">
+                                            <span className="rounded-lg border border-sky-300/20 bg-sky-300/10 px-2.5 py-1 font-mono text-xs font-semibold text-sky-300">
+                                                {domain.number}
+                                            </span>
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300">
+                                                <Icon className="h-5 w-5" aria-hidden="true" />
+                                            </div>
+                                        </div>
+                                        <h3 className="text-lg font-semibold text-white sm:text-xl">{details.title}</h3>
+                                        <p className="mt-3 text-sm leading-6 text-slate-400">{details.description}</p>
+                                    </SpotlightCard>
+                                </motion.div>
                             );
                         })}
                     </div>
@@ -250,59 +311,31 @@ const Home: React.FC = () => {
                     <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-200 font-medium">
                         {copy.home.contactFollowup}
                     </p>
-                    <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                    <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
                         <PortfolioButton href="/contact">{copy.home.openContact}</PortfolioButton>
+                        <button
+                            type="button"
+                            onClick={handleCopyEmail}
+                            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-sky-300/50 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+                        >
+                            {copied ? (
+                                <>
+                                    <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                                    <span className="text-emerald-300">{copy.contact.copied}</span>
+                                </>
+                            ) : (
+                                <>
+                                    <Copy className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                                    <span>{copy.contact.copyEmail}</span>
+                                </>
+                            )}
+                        </button>
                         <PortfolioButton href={`mailto:${profile.email}`} variant="secondary">
                             {copy.home.sendEmail}
                         </PortfolioButton>
                     </div>
                 </div>
             </motion.section>
-
-            <style>{`
-                @keyframes profileHaloPulse {
-                    0%, 100% { opacity: 0.55; transform: scale(0.94); }
-                    50% { opacity: 0.95; transform: scale(1.06); }
-                }
-
-                @keyframes profileRingDrift {
-                    0% { transform: rotate(0deg) scale(1); }
-                    50% { transform: rotate(180deg) scale(1.018); }
-                    100% { transform: rotate(360deg) scale(1); }
-                }
-
-                @keyframes profileOrbitGlow {
-                    0%, 100% { opacity: 0.55; filter: blur(0px); }
-                    50% { opacity: 0.9; filter: blur(0.6px); }
-                }
-
-                .profile-halo {
-                    animation: profileHaloPulse 6.5s ease-in-out infinite;
-                }
-
-                .profile-orbit {
-                    background: conic-gradient(from 0deg, rgba(56, 189, 248, 0), rgba(56, 189, 248, 0.9), rgba(168, 85, 247, 0.72), rgba(56, 189, 248, 0));
-                    padding: 2px;
-                    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-                    -webkit-mask-composite: xor;
-                    mask-composite: exclude;
-                    animation: profileRingDrift 11s linear infinite, profileOrbitGlow 5.5s ease-in-out infinite;
-                }
-
-                .profile-ring {
-                    border: 1px solid rgba(125, 211, 252, 0.32);
-                    box-shadow: 0 0 28px rgba(56, 189, 248, 0.24), inset 0 0 26px rgba(124, 58, 237, 0.12);
-                    animation: profileRingDrift 16s linear infinite reverse;
-                }
-
-                @media (prefers-reduced-motion: reduce) {
-                    .profile-halo,
-                    .profile-orbit,
-                    .profile-ring {
-                        animation: none;
-                    }
-                }
-            `}</style>
         </main>
     );
 };

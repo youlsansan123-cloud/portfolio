@@ -1,11 +1,10 @@
-﻿@import 'tailwindcss';
-
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@import 'tailwindcss';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+        'Courier New', monospace;
 }
 
 :root {
@@ -15,12 +14,22 @@
 
 html {
     scroll-behavior: smooth;
+    font-size: 103.125%;
+}
+
+@media (min-width: 640px) {
+    html {
+        font-size: 106.25%;
+    }
 }
 
 body {
     min-width: 320px;
     overflow-x: hidden;
     background: #050814;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
@@ -39,75 +48,7 @@ body {
     }
 }
 
-.light body,
-.light .portfolio-shell,
-.light .portfolio-surface {
-    background: #f8fafc;
-    color: #0f172a;
-}
-
-.light .portfolio-nav,
-.light .portfolio-mobile-menu {
-    border-color: rgba(15, 23, 42, 0.1);
-    background: rgba(255, 255, 255, 0.86);
-    box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
-}
-
-.light .portfolio-nav a,
-.light .portfolio-nav button,
-.light .portfolio-mobile-link,
-.light .portfolio-menu-button,
-.light .portfolio-contact-link,
-.light .portfolio-theme-toggle {
-    color: #0f172a;
-}
-
-.light .portfolio-nav-link:hover,
-.light .portfolio-mobile-link:hover,
-.light .portfolio-contact-link:hover,
-.light .portfolio-theme-toggle:hover {
-    background: rgba(14, 165, 233, 0.08);
-    color: #0369a1;
-}
-
-.light .portfolio-logo {
-    background: #0284c7;
-    color: #ffffff;
-}
-
-.light .portfolio-surface,
-.light .portfolio-surface section {
-    background-color: #f8fafc;
-}
-
-.light .portfolio-surface h1,
-.light .portfolio-surface h2,
-.light .portfolio-surface h3,
-.light .portfolio-surface .text-white {
-    color: #0f172a;
-}
-
-.light .portfolio-surface .text-slate-300,
-.light .portfolio-surface .text-slate-400 {
-    color: #475569;
-}
-
-.light .portfolio-surface .text-slate-200 {
-    color: #1e293b;
-}
-
-.light .portfolio-surface .border-white\/10 {
-    border-color: rgba(15, 23, 42, 0.1);
-}
-
-.light .portfolio-surface .bg-white\/\[0\.025\],
-.light .portfolio-surface .bg-white\/\[0\.035\],
-.light .portfolio-surface .bg-white\/\[0\.04\],
-.light .portfolio-surface .bg-white\/\[0\.045\] {
-    background-color: rgba(255, 255, 255, 0.72);
-}
-
-/* Portfolio light theme coverage */
+/* Theme root tokens */
 .light {
     color-scheme: light;
     background: #f8fafc;
@@ -118,24 +59,14 @@ body {
     background: #050814;
 }
 
-.light body {
-    background: #f8fafc;
-}
-
-.light .portfolio-shell {
-    background: #f8fafc;
-    color: #0f172a;
-}
-
+/* Light theme surface overrides */
+.light body,
+.light .portfolio-shell,
 .light .portfolio-shell main,
-.light .portfolio-surface {
-    background: #f8fafc;
-    color: #0f172a;
-}
-
-.light .portfolio-shell section[class*="bg-[#050814]"],
-.light .portfolio-shell main[class*="bg-[#050814]"] {
+.light .portfolio-surface,
+.light .portfolio-surface section {
     background-color: #f8fafc;
+    color: #0f172a;
 }
 
 .light .portfolio-shell .bg-\[\#050814\] {
@@ -182,6 +113,19 @@ body {
     color: #0f172a;
 }
 
+.light .portfolio-shell .hero-name {
+    background-image: linear-gradient(90deg, #0f172a, #0369a1);
+    -webkit-text-fill-color: transparent;
+}
+
+.light .portfolio-shell .text-emerald-300 {
+    color: #047857;
+}
+
+.light .portfolio-shell .bg-white\/\[0\.03\] {
+    background-color: rgba(255, 255, 255, 0.78);
+}
+
 .light .portfolio-shell .text-slate-200 {
     color: #1e293b;
 }
@@ -225,6 +169,7 @@ body {
     --tw-shadow-color: rgba(15, 23, 42, 0.12);
 }
 
+/* Navbar & Footer light theme */
 .light .portfolio-nav,
 .light .portfolio-mobile-menu {
     border-color: rgba(15, 23, 42, 0.1);
@@ -266,19 +211,29 @@ body {
     color: #0f172a;
 }
 
-.light .profile-halo {
-    background-color: rgba(14, 165, 233, 0.2);
+/* Keep custom dark project previews & portrait caption legible in light mode */
+.light .project-custom-preview,
+.light .project-custom-preview span,
+.light .project-custom-preview p,
+.light .profile-caption,
+.light .profile-caption span {
+    color: #f8fafc;
 }
 
-.light .profile-ring {
-    border-color: rgba(2, 132, 199, 0.38);
-    box-shadow: 0 0 30px rgba(14, 165, 233, 0.28), inset 0 0 24px rgba(124, 58, 237, 0.1);
+.light .project-modal-panel,
+.light .command-palette-panel {
+    background-color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
 }
 
-.light .profile-orbit {
-    background: conic-gradient(from 0deg, rgba(14, 165, 233, 0), rgba(2, 132, 199, 0.9), rgba(124, 58, 237, 0.72), rgba(14, 165, 233, 0));
+.light .command-palette-panel input {
+    background-color: transparent;
+    border-color: transparent;
+    color: #0f172a;
 }
 
+/* Form controls */
 .light input,
 .light textarea,
 .light select {
@@ -287,15 +242,8 @@ body {
     border-color: rgba(15, 23, 42, 0.12);
 }
 
-.light input::placeholder,
-.light textarea::placeholder {
-    color: #94a3b8;
-}
-
-/* Fix placeholders for both modes to ensure visibility on light backgrounds (like the Register card) */
 input::placeholder,
 textarea::placeholder {
-    color: #94a3b8 !important;
-    opacity: 1 !important;
+    color: #94a3b8;
+    opacity: 1;
 }
-

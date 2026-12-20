@@ -1,4 +1,4 @@
-﻿export interface Project {
+export interface Project {
     id: 'agrosentinel' | 'edumanager' | 'fixivoire';
     number: string;
     title: string;
@@ -21,7 +21,7 @@ export const projects: Project[] = [
         title: 'AgroSentinel',
         subtitle: 'Projet d’hackathon — VIBEATHON CÔTE D’IVOIRE',
         description:
-            "Solution basée sur l’Intelligence Artificielle destinée à détecter les maladies des cultures telles que le cacao, le café, le manioc et la banane. Projet réalisé en équipe dans le cadre d’un hackathon.",
+            "Solution basée sur l’Intelligence Artificielle destinée à détecter les maladies des cultures telles que le cacao, la mangue et la tomate. Projet réalisé en équipe dans le cadre d’un hackathon.",
         image: null,
         technologies: ['Python', 'Machine Learning', 'TensorFlow', 'React Native', 'SQLite'],
         achievements: [

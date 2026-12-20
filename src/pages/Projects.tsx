@@ -5,7 +5,10 @@ import SectionTitle from '@/components/portfolio/SectionTitle';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/context/LanguageContext';
 
-const filters: Array<'all' | Project['category']> = ['all', 'Web', 'Mobile', 'Data', 'AI'];
+const availableCategories: Array<Project['category']> = Array.from(
+    new Set(projects.map((project) => project.category)),
+);
+const filters: Array<'all' | Project['category']> = ['all', ...availableCategories];
 
 const Projects: React.FC = () => {
     const { copy } = useLanguage();

@@ -43,7 +43,7 @@ Vite affiche ensuite l’adresse locale du site dans le terminal.
 Une variable optionnelle permet de configurer l’adresse publique d’EduManager :
 
 ```env
-VITE_EDUMANAGER_URL=https://app.youl.devsphere.ci/edumanager
+VITE_EDUMANAGER_URL=https://youl.devsphere.ci/edumanager
 ```
 
 Vous pouvez partir du fichier `.env.example` et modifier la valeur selon votre déploiement.
