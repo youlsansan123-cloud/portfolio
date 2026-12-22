@@ -38,7 +38,7 @@ const SkillCard: React.FC<{ skill: SkillCategory }> = ({ skill }) => {
     const accent = categoryAccents[skill.title];
 
     return (
-        <SpotlightCard spotlightColor={accent.spotlight} className="p-6">
+        <SpotlightCard spotlightColor={accent.spotlight} className="flex h-full flex-col p-6">
             <div className="mb-5 flex items-center justify-between">
                 <div className={`flex h-12 w-12 items-center justify-center rounded-xl border ${accent.badge}`}>
                     <Icon className="h-5 w-5" aria-hidden="true" />

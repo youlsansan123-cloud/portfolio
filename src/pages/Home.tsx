@@ -249,25 +249,25 @@ const Home: React.FC = () => {
                                     <p className="mb-3 font-semibold text-white">{copy.home.degree}</p>
                                     <p className="mb-5 text-sm leading-relaxed text-slate-400">{copy.home.ufhbDescription}</p>
 
-                                    <div className="grid gap-5 md:grid-cols-2">
-                                        <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-                                            <h5 className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-violet-300">{copy.home.mathematics}</h5>
-                                            <ul className="grid grid-cols-1 gap-2 text-xs font-medium text-slate-400">
+                                    <div className="grid gap-4 sm:grid-cols-2">
+                                        <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+                                            <h5 className="mb-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-violet-300">{copy.home.mathematics}</h5>
+                                            <ul className="space-y-2.5 text-xs font-medium leading-5 text-slate-300">
                                                 {copy.home.mathematicsTopics.map((item) => (
-                                                    <li key={item} className="flex items-center gap-2">
-                                                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-violet-400/70" aria-hidden="true" />
-                                                        {item}
+                                                    <li key={item} className="flex items-start gap-2.5">
+                                                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-400/80" aria-hidden="true" />
+                                                        <span>{item}</span>
                                                     </li>
                                                 ))}
                                             </ul>
                                         </div>
-                                        <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-                                            <h5 className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-sky-300">{copy.home.computerScience}</h5>
-                                            <ul className="grid grid-cols-2 gap-2 text-xs font-medium text-slate-400">
+                                        <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+                                            <h5 className="mb-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-sky-300">{copy.home.computerScience}</h5>
+                                            <ul className="space-y-2.5 text-xs font-medium leading-5 text-slate-300">
                                                 {copy.home.computerScienceTopics.map((item) => (
-                                                    <li key={item} className="flex items-center gap-2">
-                                                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-sky-400/70" aria-hidden="true" />
-                                                        {item}
+                                                    <li key={item} className="flex items-start gap-2.5">
+                                                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400/80" aria-hidden="true" />
+                                                        <span>{item}</span>
                                                     </li>
                                                 ))}
                                             </ul>
