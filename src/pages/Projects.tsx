@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { projects, type Project } from '@/data/projects';
 import ProjectCard from '@/components/portfolio/ProjectCard';
 import SectionTitle from '@/components/portfolio/SectionTitle';
@@ -34,27 +35,37 @@ const Projects: React.FC = () => {
                     description={copy.projectsPage.description}
                 />
                 <div className="mt-8 flex flex-wrap gap-2">
-                    {filters.map((filter) => (
-                        <button
-                            key={filter}
-                            type="button"
-                            onClick={() => setActiveFilter(filter)}
-                            className={cn(
-                                'rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300',
-                                activeFilter === filter
-                                    ? 'border-sky-300 bg-sky-300 text-slate-950'
-                                    : 'border-white/10 bg-white/[0.035] text-slate-300 hover:border-sky-300/40',
-                            )}
-                        >
-                            {filterLabels[filter]}
-                        </button>
-                    ))}
+                    {filters.map((filter) => {
+                        const isActive = activeFilter === filter;
+                        return (
+                            <button
+                                key={filter}
+                                type="button"
+                                onClick={() => setActiveFilter(filter)}
+                                className={cn(
+                                    'relative cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300',
+                                    isActive
+                                        ? 'border-sky-300 text-slate-950'
+                                        : 'border-white/10 bg-white/[0.035] text-slate-300 hover:border-sky-300/40',
+                                )}
+                            >
+                                {isActive && (
+                                    <motion.span
+                                        layoutId="activeProjectFilter"
+                                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                        className="absolute inset-0 z-0 rounded-full bg-sky-300"
+                                    />
+                                )}
+                                <span className="relative z-10">{filterLabels[filter]}</span>
+                            </button>
+                        );
+                    })}
                 </div>
-                <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                <motion.div layout className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                     {visibleProjects.map((project) => (
                         <ProjectCard key={project.id} project={project} />
                     ))}
-                </div>
+                </motion.div>
             </div>
         </main>
     );

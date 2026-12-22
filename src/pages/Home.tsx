@@ -41,6 +41,23 @@ const sectionReveal: Variants = {
     },
 };
 
+const MARQUEE_STACK = [
+    'Java 21',
+    'Next.js 15',
+    'React 19',
+    'TypeScript',
+    'Laravel 13',
+    'Apache Kafka',
+    'Apache Spark',
+    'Hadoop HDFS',
+    'PostgreSQL',
+    'SQLite / JDBC',
+    'Docker',
+    'Tailwind CSS',
+    'TensorFlow',
+    'Sockets TCP',
+];
+
 const Home: React.FC = () => {
     const shouldReduceMotion = useReducedMotion();
     const { copy } = useLanguage();
@@ -65,6 +82,18 @@ const Home: React.FC = () => {
                     initial={{ opacity: 0 }}
                     animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, backgroundPosition: ['0% 0%', '8% 5%', '0% 0%'] }}
                     transition={{ opacity: { duration: 0.8, delay: 0.1 }, backgroundPosition: { duration: 18, repeat: Infinity, ease: 'easeInOut' } }}
+                />
+                <motion.div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-24 top-16 -z-10 h-80 w-80 rounded-full bg-sky-400/15 blur-3xl motion-reduce:hidden"
+                    animate={shouldReduceMotion ? undefined : { x: [0, 32, -12, 0], y: [0, -24, 18, 0], scale: [1, 1.08, 0.96, 1] }}
+                    transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+                />
+                <motion.div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-24 top-32 -z-10 h-80 w-80 rounded-full bg-violet-500/15 blur-3xl motion-reduce:hidden"
+                    animate={shouldReduceMotion ? undefined : { x: [0, -28, 16, 0], y: [0, 26, -16, 0], scale: [1, 0.95, 1.07, 1] }}
+                    transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
                 />
                 <motion.div
                     aria-hidden="true"
@@ -153,6 +182,24 @@ const Home: React.FC = () => {
                     </motion.dl>
                 </div>
             </section>
+
+            {/* Ruban technologique fluide (pause au survol) */}
+            <div
+                aria-label="Technologies principales"
+                className="marquee-wrap relative overflow-hidden border-t border-white/10 bg-white/[0.02] py-4 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+            >
+                <div className="animate-marquee gap-3">
+                    {[...MARQUEE_STACK, ...MARQUEE_STACK].map((tech, idx) => (
+                        <span
+                            key={`${tech}-${idx}`}
+                            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-sky-300/40 hover:text-sky-200"
+                        >
+                            <span className="h-1.5 w-1.5 rounded-full bg-sky-400/80" aria-hidden="true" />
+                            {tech}
+                        </span>
+                    ))}
+                </div>
+            </div>
 
             <motion.section id="apropos" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }} variants={sectionReveal} className="border-y border-white/10 bg-white/[0.025] px-5 py-24 sm:px-8 lg:px-10">
                 <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">

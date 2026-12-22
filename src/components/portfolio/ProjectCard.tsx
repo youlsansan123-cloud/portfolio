@@ -11,6 +11,7 @@ import { useLanguage } from '@/context/LanguageContext';
 const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
     const { copy } = useLanguage();
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [spot, setSpot] = useState({ x: 0, y: 0, opacity: 0 });
     const details = copy.projectDetails[project.id] as {
         title?: string;
         subtitle?: string;
@@ -21,9 +22,31 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
     };
     const displayTitle = details.title ?? project.title;
 
+    const handleMove = (e: React.MouseEvent<HTMLElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        setSpot({ x: e.clientX - rect.left, y: e.clientY - rect.top, opacity: 1 });
+    };
+
     return (
         <>
-            <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:bg-white/[0.055] hover:shadow-[0_22px_70px_rgba(56,189,248,0.10)] motion-reduce:transform-none">
+            <motion.article
+                layout
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                onMouseMove={handleMove}
+                onMouseLeave={() => setSpot((s) => ({ ...s, opacity: 0 }))}
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:bg-white/[0.055] hover:shadow-[0_22px_70px_rgba(56,189,248,0.10)] motion-reduce:transform-none"
+            >
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-px z-10 rounded-2xl transition-opacity duration-300"
+                    style={{
+                        opacity: spot.opacity,
+                        background: `radial-gradient(340px circle at ${spot.x}px ${spot.y}px, rgba(56,189,248,0.11), transparent 65%)`,
+                    }}
+                />
                 <button
                     type="button"
                     onClick={() => setIsModalOpen(true)}
@@ -135,7 +158,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                         </button>
                     </div>
                 </div>
-            </article>
+            </motion.article>
 
             <ProjectModal project={isModalOpen ? project : null} onClose={() => setIsModalOpen(false)} />
         </>
