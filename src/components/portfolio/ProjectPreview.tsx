@@ -108,6 +108,60 @@ const ProjectPreview: React.FC<ProjectPreviewProps> = ({ project, className = ''
         );
     }
 
+    if (project.id === 'klasio') {
+        const modules = language === 'fr'
+            ? ['Multi-Écoles', 'Bulletins PDF', 'Portail Parents', 'Finances FCFA']
+            : ['Multi-School', 'PDF Report Cards', 'Parent Portal', 'Tuition FCFA'];
+        const subtitle = language === 'fr' ? 'SaaS Gestion Scolaire · Control Tower' : 'School Management SaaS · Control Tower';
+
+        return (
+            <div className="project-custom-preview relative flex h-full w-full flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_18%_18%,rgba(99,102,241,0.34),transparent_44%),radial-gradient(circle_at_85%_85%,rgba(14,165,233,0.26),transparent_46%),linear-gradient(145deg,#070b1a,#0f172a)] p-4 text-white">
+                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:22px_22px]" aria-hidden="true" />
+
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-2">
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-sky-500 font-extrabold text-xs text-white shadow-md">
+                            K
+                        </span>
+                        <span className="font-extrabold text-xs tracking-tight text-white">
+                            Klas<span className="text-sky-400">io</span>
+                        </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-200">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                        Live · cPanel
+                    </span>
+                </div>
+
+                <div className="relative z-10 my-2 rounded-xl border border-white/10 bg-slate-950/70 p-3 backdrop-blur-md">
+                    <p className="text-[11px] font-semibold text-indigo-200">{subtitle}</p>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        {modules.map((mod, idx) => (
+                            <span
+                                key={mod}
+                                className={
+                                    idx === 0
+                                        ? 'rounded-md border border-indigo-400/40 bg-indigo-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo-100'
+                                        : 'rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-slate-200'
+                                }
+                            >
+                                {mod}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="relative z-10 flex items-center justify-between font-mono text-[10px] text-slate-300">
+                    <span className="inline-flex items-center gap-1 text-indigo-200">
+                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        Laravel 13 · React 19
+                    </span>
+                    <span className="text-sky-300">youl.devsphere.ci</span>
+                </div>
+            </div>
+        );
+    }
+
     if (project.id === 'fixivoire') {
         const services = language === 'fr'
             ? ['Plomberie', 'Livraison', 'Réparation']

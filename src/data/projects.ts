@@ -1,5 +1,5 @@
 export interface Project {
-    id: 'dataflow360' | 'agrosentinel' | 'edumanager' | 'fixivoire';
+    id: 'dataflow360' | 'agrosentinel' | 'klasio' | 'fixivoire';
     number: string;
     title: string;
     subtitle?: string;
@@ -64,25 +64,23 @@ export const projects: Project[] = [
         completion: 75,
     },
     {
-        id: 'edumanager',
+        id: 'klasio',
         number: '03',
-        title: 'EduManager',
-        subtitle: 'Plateforme de gestion scolaire',
+        title: 'Klasio — Plateforme SaaS Multi-Écoles de Gestion Scolaire',
+        subtitle: 'SaaS Multi-Tenant · Laravel 13 & React 19',
         description:
-            'Une solution conçue pour faciliter la gestion des établissements scolaires, des étudiants, des formations et des inscriptions.',
-        image: '/images/projects/edumanager.png',
-        imagePlaceholder: 'edumanager-capture.png',
-        technologies: ['Laravel', 'React', 'TypeScript', 'MySQL', 'REST API'],
+            "Plateforme SaaS multi-tenant tout-en-un permettant aux établissements scolaires de digitaliser la scolarité, les finances (FCFA), la pédagogie, les bulletins PDF et le suivi parents-élèves en temps réel.",
+        image: null,
+        technologies: ['Laravel 13', 'React 19', 'TypeScript', 'Tailwind CSS', 'MySQL', 'Sanctum', 'DomPDF'],
         achievements: [
-            "Conception de la base de données",
-            "Développement de l’API",
-            "Gestion des utilisateurs et des inscriptions",
-            "Développement de l’interface Web",
-            "Intégration des différents modules",
-            "Déploiement de l’application",
+            "Architecture multi-tenant strictement isolée (Global Scopes Eloquent, middleware tenant) validée par tests PHPUnit",
+            "Gestion complète des rôles et permissions JSON (Super Admin, Direction, Enseignants, Parents, Élèves)",
+            "Page vitrine publique dédiée à chaque école (/ecole/:id) et activation sécurisée par codes d’accès parents/élèves",
+            "Génération automatique de bulletins & reçus PDF, imports/exports Excel & Word, et Control Tower Super Admin",
+            "Interface 100 % responsive (desktop, tablette, mobile) déployée en production sur cPanel",
         ],
         github: null,
-        demo: import.meta.env.VITE_EDUMANAGER_URL || 'https://youl.devsphere.ci/edumanager',
+        demo: import.meta.env.VITE_KLASIO_URL || 'https://youl.devsphere.ci',
         category: 'Web',
         completion: 100,
     },

@@ -128,7 +128,7 @@ const CommandPalette: React.FC = () => {
                 id: 'projects',
                 label: copy.nav.projects,
                 group: 'navigation',
-                keywords: 'projets projects agrosentinel edumanager fixivoire portfolio',
+                keywords: 'projets projects agrosentinel klasio fixivoire portfolio',
                 icon: FolderKanban,
                 onSelect: () => go('/projects'),
             },

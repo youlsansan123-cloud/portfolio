@@ -117,7 +117,7 @@ export const translations = {
         },
         projectCard: {
             imageAlt: 'Aperçu du projet',
-            screenshot: 'Capture EduManager',
+            screenshot: 'Capture Klasio',
             addImage: 'Ajouter l’image réelle ici',
             achievements: 'Ce que j’ai réalisé :',
             viewProject: 'Voir le projet',
@@ -147,10 +147,19 @@ export const translations = {
                 description: 'Solution basée sur l’intelligence artificielle destinée à détecter les maladies de cultures comme le cacao, la mangue et la tomate. Projet réalisé en équipe dans le cadre d’un hackathon.',
                 achievements: ['Collaboration au sein d’une équipe technique', 'Implémentation de modèles de deep learning', 'Développement de l’application mobile', 'Optimisation de la reconnaissance d’images'],
             },
-            edumanager: {
-                subtitle: 'Plateforme de gestion scolaire',
-                description: 'Une solution conçue pour faciliter la gestion des établissements scolaires, des étudiants, des formations et des inscriptions.',
-                achievements: ['Conception de la base de données', 'Développement de l’API', 'Gestion des utilisateurs et des inscriptions', 'Développement de l’interface web', 'Intégration des différents modules', 'Déploiement de l’application'],
+            klasio: {
+                title: 'Klasio — Plateforme SaaS Multi-Écoles de Gestion Scolaire',
+                subtitle: 'SaaS Multi-Tenant · Laravel 13 & React 19',
+                description:
+                    'Plateforme SaaS multi-tenant tout-en-un permettant aux établissements scolaires de digitaliser la scolarité, les finances (FCFA), la pédagogie, les bulletins PDF et le suivi parents-élèves en temps réel.',
+                achievements: [
+                    'Architecture multi-tenant strictement isolée (Global Scopes Eloquent & middleware tenant) validée par tests PHPUnit',
+                    'Contrôle d’accès RBAC & permissions JSON granulaires (Super Admin, Direction, Enseignants, Parents, Élèves)',
+                    'Page vitrine publique dédiée à chaque école (/ecole/:id) et activation sécurisée par codes d’accès parents/élèves',
+                    'Génération automatique de bulletins & reçus PDF, imports/exports Excel & Word, et Control Tower Super Admin',
+                    'Interface 100 % responsive déployée en production sur cPanel',
+                ],
+                demoLabel: 'Tester Klasio en direct',
             },
             fixivoire: {
                 subtitle: 'Mise en relation clients-prestataires',
@@ -297,7 +306,7 @@ export const translations = {
         },
         projectCard: {
             imageAlt: 'Preview of the project',
-            screenshot: 'EduManager screenshot',
+            screenshot: 'Klasio screenshot',
             addImage: 'Add the actual image here',
             achievements: 'What I worked on:',
             viewProject: 'View project',
@@ -327,10 +336,19 @@ export const translations = {
                 description: 'An AI-powered solution to detect diseases in crops such as cocoa, mango, and tomato. Built collaboratively as part of a hackathon.',
                 achievements: ['Collaborated with a technical team', 'Implemented deep learning models', 'Developed the mobile application', 'Improved image recognition'],
             },
-            edumanager: {
-                subtitle: 'School management platform',
-                description: 'A solution designed to simplify the management of schools, students, courses, and registrations.',
-                achievements: ['Designed the database', 'Developed the API', 'Managed users and registrations', 'Built the web interface', 'Integrated the different modules', 'Deployed the application'],
+            klasio: {
+                title: 'Klasio — Multi-Tenant School Management SaaS Platform',
+                subtitle: 'Multi-Tenant SaaS · Laravel 13 & React 19',
+                description:
+                    'All-in-one multi-tenant SaaS platform helping schools digitize enrollment, tuition tracking (FCFA), academics, PDF report cards, attendance, and real-time parent-student portals.',
+                achievements: [
+                    'Strict multi-tenant data isolation (Eloquent Global Scopes & tenant middleware) verified with PHPUnit feature tests',
+                    'Granular RBAC & JSON permissions across 7 roles (Super Admin, School Admin, Teachers, Parents, Students)',
+                    'Dedicated public landing page per school (/ecole/:id) and secure parent/student access-code onboarding',
+                    'Automated PDF report cards & payment receipts, Excel/Word import-export, and Super Admin Control Tower',
+                    'Fully responsive UI deployed to production on cPanel',
+                ],
+                demoLabel: 'Try Klasio live',
             },
             fixivoire: {
                 subtitle: 'Customer and service-provider marketplace',
