@@ -28,7 +28,7 @@ export const translations = {
             highlights: [
                 { label: 'Formation', value: 'Master 1 SIGL · ESATIC' },
                 { label: 'Spécialité', value: 'Full-Stack · Data & IA' },
-                { label: 'Réalisations', value: '4+ Solutions conçues' },
+                { label: 'Réalisations', value: '5+ Solutions conçues' },
                 { label: 'Localisation', value: 'Abidjan · Remote' },
             ],
             portraitAlt: 'Portrait de Youl Sansan Fulgence',
@@ -142,6 +142,20 @@ export const translations = {
                 demoLabel: 'Tester la démo en direct',
                 githubLabel: "Voir le code & l'architecture",
             },
+            voyaci: {
+                title: "VoyaCI — Gestion d'Agences Aériennes Distribuée",
+                subtitle: 'Systèmes Distribués · Java 21 TCP & Next.js 15',
+                description:
+                    "Plateforme distribuée reliant 3 agences aériennes par sockets TCP (Plateau, Cocody, Yamoussoukro) avec passerelle REST Java, interface Web Next.js, gestion de concurrence, tolérance aux pannes et optimisation d'équipages.",
+                achievements: [
+                    'Architecture distribuée 3 nœuds TCP avec relais inter-agences et mode dégradé automatique en cas de panne',
+                    'Concurrence stricte validée : 20 réservations simultanées sur le même siège arbitrées en 27 ms (0 doublon)',
+                    'Optimiseur d’équipages pilotes (contraintes C1–C5 & équité horaire) validé par 25/25 tests d’intégration',
+                    'Double client Java Swing/Java2D + interface Web Next.js 15 / TypeScript déployée sur Vercel',
+                ],
+                demoLabel: 'Tester VoyaCI en direct',
+                githubLabel: 'Voir le code',
+            },
             agrosentinel: {
                 subtitle: 'Projet de hackathon — VIBEATHON CÔTE D’IVOIRE',
                 description: 'Solution basée sur l’intelligence artificielle destinée à détecter les maladies de cultures comme le cacao, la mangue et la tomate. Projet réalisé en équipe dans le cadre d’un hackathon.',
@@ -217,7 +231,7 @@ export const translations = {
             highlights: [
                 { label: 'Education', value: 'Master 1 SIGL · ESATIC' },
                 { label: 'Focus', value: 'Full-Stack · Data & AI' },
-                { label: 'Projects', value: '4+ Built solutions' },
+                { label: 'Projects', value: '5+ Built solutions' },
                 { label: 'Location', value: 'Abidjan · Remote' },
             ],
             portraitAlt: 'Portrait of Youl Sansan Fulgence',
@@ -330,6 +344,20 @@ export const translations = {
                 ],
                 demoLabel: 'Try live demo',
                 githubLabel: 'View code & architecture',
+            },
+            voyaci: {
+                title: 'VoyaCI — Distributed Airline Agency Platform',
+                subtitle: 'Distributed Systems · Java 21 TCP & Next.js 15',
+                description:
+                    'Distributed reservation and flight-operations platform connecting 3 airline agencies over TCP sockets with a Java REST gateway, Next.js Web UI, strict seat concurrency control, fault tolerance, and crew scheduling optimization.',
+                achievements: [
+                    '3-node distributed TCP architecture with inter-agency relay and automatic degraded mode during node outages',
+                    'Strict seat locking verified under load: 20 concurrent bookings resolved in 27 ms with zero double-booking',
+                    'Combinatorial pilot crew optimizer (C1–C5 constraints & fairness) backed by 25/25 passing integration tests',
+                    'Dual interface: Java Swing/Java2D desktop client + Next.js 15 / TypeScript Web app deployed on Vercel',
+                ],
+                demoLabel: 'Try VoyaCI live',
+                githubLabel: 'View code',
             },
             agrosentinel: {
                 subtitle: 'Hackathon project — VIBEATHON CÔTE D’IVOIRE',

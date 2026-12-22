@@ -1,5 +1,5 @@
 import React from 'react';
-import { Cpu, ImageIcon, MapPin, ScanLine, ShieldCheck, Wrench } from 'lucide-react';
+import { Cpu, ImageIcon, MapPin, Play, ScanLine, ShieldCheck, Wrench } from 'lucide-react';
 import { type Project } from '@/data/projects';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -10,6 +10,38 @@ interface ProjectPreviewProps {
 
 const ProjectPreview: React.FC<ProjectPreviewProps> = ({ project, className = '' }) => {
     const { language, copy } = useLanguage();
+
+    if (project.image && project.id === 'voyaci') {
+        const videoBadge = language === 'fr' ? 'Démo vidéo' : 'Video demo';
+        return (
+            <div className="project-custom-preview relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.24),transparent_45%),radial-gradient(circle_at_85%_85%,rgba(99,102,241,0.24),transparent_48%),linear-gradient(145deg,#070d1f,#0d152a)] p-3 sm:p-4">
+                <div className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-white/15 bg-slate-950/90 shadow-2xl shadow-black/50 transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                    <div className="flex items-center justify-between border-b border-white/10 bg-slate-900/90 px-3 py-1.5">
+                        <div className="flex items-center gap-1.5" aria-hidden="true">
+                            <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+                            <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+                            <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+                        </div>
+                        <span className="truncate rounded-md border border-white/10 bg-slate-950/70 px-2.5 py-0.5 font-mono text-[9px] text-slate-300">
+                            VoyaCI · Java TCP + Next.js
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[9px] text-sky-300">
+                            <Play className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+                            {videoBadge}
+                        </span>
+                    </div>
+                    <div className="relative flex-1 overflow-hidden bg-slate-950">
+                        <img
+                            src={project.image}
+                            alt={`${copy.projectCard.imageAlt} ${project.title}`}
+                            className={`h-full w-full object-cover object-top ${className}`}
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     if (project.image && project.id === 'dataflow360') {
         return (

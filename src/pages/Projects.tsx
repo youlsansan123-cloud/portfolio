@@ -50,7 +50,7 @@ const Projects: React.FC = () => {
                         </button>
                     ))}
                 </div>
-                <div className="mt-12 grid gap-6 md:grid-cols-2">
+                <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                     {visibleProjects.map((project) => (
                         <ProjectCard key={project.id} project={project} />
                     ))}

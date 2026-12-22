@@ -74,7 +74,20 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                         </button>
 
                         <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
-                            <ProjectPreview project={project} />
+                            {project.video ? (
+                                <video
+                                    src={project.video}
+                                    poster={project.image ?? undefined}
+                                    controls
+                                    autoPlay
+                                    muted
+                                    loop
+                                    playsInline
+                                    className="h-full w-full object-cover bg-slate-950"
+                                />
+                            ) : (
+                                <ProjectPreview project={project} />
+                            )}
                         </div>
 
                         <div className="p-6 sm:p-8">

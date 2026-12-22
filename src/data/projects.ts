@@ -1,10 +1,11 @@
 export interface Project {
-    id: 'dataflow360' | 'agrosentinel' | 'klasio' | 'fixivoire';
+    id: 'dataflow360' | 'voyaci' | 'klasio' | 'agrosentinel' | 'fixivoire';
     number: string;
     title: string;
     subtitle?: string;
     description: string;
     image: string | null;
+    video?: string;
     imagePlaceholder?: string;
     technologies: string[];
     achievements?: string[];
@@ -44,24 +45,33 @@ export const projects: Project[] = [
         completion: 100,
     },
     {
-        id: 'agrosentinel',
+        id: 'voyaci',
         number: '02',
-        title: 'AgroSentinel',
-        subtitle: 'Projet d’hackathon — VIBEATHON CÔTE D’IVOIRE',
+        title: "VoyaCI — Plateforme Distribuée de Gestion d'Agences Aériennes",
+        subtitle: 'Systèmes Distribués · Java 21 TCP & Next.js 15',
         description:
-            "Solution basée sur l’Intelligence Artificielle destinée à détecter les maladies des cultures telles que le cacao, la mangue et la tomate. Projet réalisé en équipe dans le cadre d’un hackathon.",
-        image: null,
-        technologies: ['Python', 'Machine Learning', 'TensorFlow', 'React Native', 'SQLite'],
-        achievements: [
-            "Collaboration au sein d’une équipe technique",
-            "Implémentation de modèles de Deep Learning",
-            "Développement de l’application mobile",
-            "Optimisation de la reconnaissance d’images",
+            "Plateforme distribuée reliant 3 agences aériennes par sockets TCP (Plateau, Cocody, Yamoussoukro) avec passerelle REST Java, interface Web Next.js, gestion de concurrence, tolérance aux pannes et optimisation d'équipages.",
+        image: '/images/projects/voyaci.png',
+        video: '/videos/demo-voyaci.webm',
+        technologies: [
+            'Java 21',
+            'Sockets TCP',
+            'SQLite / JDBC',
+            'Next.js 15',
+            'React 19',
+            'TypeScript',
+            'Docker',
         ],
-        github: null,
-        demo: null,
-        category: 'AI',
-        completion: 75,
+        achievements: [
+            "Architecture distribuée 3 nœuds TCP avec relais inter-agences et tolérance aux pannes (mode dégradé)",
+            "Verrouillage strict des sièges validé sous charge : 20 requêtes simultanées arbitrées en 27 ms (0 doublon)",
+            "Optimiseur combinatoire d'équipages pilotes (contraintes C1–C5 et équité horaire) validé par 25/25 tests d'intégration",
+            "Double interface : client lourd Java Swing/Java2D + application Web Next.js 15 déployée sur Vercel",
+        ],
+        github: 'https://github.com/youlsansan123-cloud/VoyaCI',
+        demo: import.meta.env.VITE_VOYACI_URL || 'https://voya-ci-two.vercel.app',
+        category: 'Web',
+        completion: 100,
     },
     {
         id: 'klasio',
@@ -85,8 +95,28 @@ export const projects: Project[] = [
         completion: 100,
     },
     {
-        id: 'fixivoire',
+        id: 'agrosentinel',
         number: '04',
+        title: 'AgroSentinel',
+        subtitle: 'Projet d’hackathon — VIBEATHON CÔTE D’IVOIRE',
+        description:
+            "Solution basée sur l’Intelligence Artificielle destinée à détecter les maladies des cultures telles que le cacao, la mangue et la tomate. Projet réalisé en équipe dans le cadre d’un hackathon.",
+        image: null,
+        technologies: ['Python', 'Machine Learning', 'TensorFlow', 'React Native', 'SQLite'],
+        achievements: [
+            "Collaboration au sein d’une équipe technique",
+            "Implémentation de modèles de Deep Learning",
+            "Développement de l’application mobile",
+            "Optimisation de la reconnaissance d’images",
+        ],
+        github: null,
+        demo: null,
+        category: 'AI',
+        completion: 75,
+    },
+    {
+        id: 'fixivoire',
+        number: '05',
         title: 'FixIvoire',
         subtitle: 'Mise en relation clients-prestataires',
         description:

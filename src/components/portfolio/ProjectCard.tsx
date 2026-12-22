@@ -33,8 +33,8 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                     <ProjectPreview project={project} />
                 </button>
 
-                <div className="flex flex-1 flex-col p-6">
-                    <div className="mb-4 flex items-center justify-between gap-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">
+                <div className="flex flex-1 flex-col p-5">
+                    <div className="mb-3 flex items-center justify-between gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
                         <span className="shrink-0">{project.category}</span>
                         {project.completion !== undefined && (
                             <div className="flex flex-1 items-center gap-3">
@@ -56,7 +56,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                         <span className="shrink-0 text-sky-300">{project.number}</span>
                     </div>
 
-                    <h3 className="text-lg font-semibold leading-snug text-white sm:text-xl">
+                    <h3 className="text-base font-semibold leading-snug text-white sm:text-lg">
                         <button
                             type="button"
                             onClick={() => setIsModalOpen(true)}
@@ -66,40 +66,45 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                         </button>
                     </h3>
                     {details.subtitle && (
-                        <p className="mt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-sky-300">
+                        <p className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-sky-300">
                             {details.subtitle}
                         </p>
                     )}
-                    <p className="mt-3 text-sm leading-7 text-slate-300">{details.description}</p>
+                    <p className="mt-2.5 line-clamp-3 text-xs leading-6 text-slate-300 sm:text-sm">{details.description}</p>
 
                     {details.achievements.length > 0 && (
-                        <div className="mt-5 space-y-2">
+                        <div className="mt-4 space-y-1.5">
                             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
                                 {copy.projectCard.achievements}
                             </p>
-                            <ul className="space-y-1.5">
-                                {details.achievements.slice(0, 3).map((achievement) => (
+                            <ul className="space-y-1">
+                                {details.achievements.slice(0, 2).map((achievement) => (
                                     <li key={achievement} className="flex items-start gap-2 text-xs leading-5 text-slate-400">
                                         <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-sky-500/60" />
-                                        {achievement}
+                                        <span className="line-clamp-2">{achievement}</span>
                                     </li>
                                 ))}
                             </ul>
                         </div>
                     )}
 
-                    <div className="mt-6 flex flex-wrap gap-2">
-                        {project.technologies.map((technology) => (
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                        {project.technologies.slice(0, 5).map((technology) => (
                             <span
                                 key={technology}
-                                className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-slate-300"
+                                className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-slate-300"
                             >
                                 {technology}
                             </span>
                         ))}
+                        {project.technologies.length > 5 && (
+                            <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-sky-300">
+                                +{project.technologies.length - 5}
+                            </span>
+                        )}
                     </div>
 
-                    <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
+                    <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
                         {project.demo ? (
                             <PortfolioButton href={project.demo} variant="primary" external>
                                 {details.demoLabel ? <Rocket className="h-4 w-4" aria-hidden="true" /> : null}
